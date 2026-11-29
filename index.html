@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 124 -->
+<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 125 -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atelier basse"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#17202C">
 </head><body>
 <title>Atelier de lignes de basse</title>
@@ -281,7 +281,7 @@ ol.setl li.sel{border-color:var(--accent);background:var(--accent-soft)}ol.setl 
     <div class="row1"><label class="grow">Titre<input id="p-titre"></label><label class="grow">Interprète<input id="p-sous"></label></div>
     <fieldset class="grp"><legend>Instrument</legend><label>Cordes<select id="p-cordes"><option value="4">4</option><option value="5">5</option></select></label><label>Accordage<select id="p-preset"><option value="standard">Standard</option><option value="demi">½ ton plus bas</option><option value="ton">1 ton plus bas</option></select></label><label>Capo<select id="p-capo"><option value="0">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label></fieldset>
     <fieldset class="grp"><legend>Temps</legend><label class="chk" style="order:9"><input id="p-swing" type="checkbox"> Swing</label><label>Tempo ♩<input id="p-tempo" type="number" min="30" max="300"></label><label>Signature<select id="p-sig"><option>4/4</option><option>3/4</option><option>2/4</option><option>5/4</option><option>6/8</option><option>12/8</option></select></label></fieldset>
-    <fieldset class="grp"><legend>Mise en page</legend><label>Mesures par ligne<select id="p-pl"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label></fieldset>
+
     <input id="p-expert" type="checkbox" hidden>
     </div>
   </section>
@@ -323,12 +323,12 @@ ol.setl li.sel{border-color:var(--accent);background:var(--accent-soft)}ol.setl 
 </div>
 <div data-view="concert" hidden>
   <section class="card"><h2 class="cap">Concert</h2>
-    <div class="invf"><label>Setlist <select id="cc-sel"></select></label><span id="cc-opts" class="seg">Affichage : <button class="btn" data-o="seq0">Déroulant</button><button class="btn" data-o="seq1">Séquentiel</button></span><span class="seg">Lecture : <button class="btn" data-o="full0">Simplifié</button><button class="btn" data-o="full1">Complet</button></span><span id="cc-dev" class="seg">Affichage : <button class="btn" data-dev="mac">Mac</button><button class="btn" data-dev="ipad">iPad (vertical)</button></span><button class="btn primary" id="cc-go">▶ Démarrer le concert</button></div>
+    <div class="invf"><label>Setlist <select id="cc-sel"></select></label><span id="cc-opts" class="seg">Affichage : <button class="btn" data-o="seq0">Déroulant</button><button class="btn" data-o="seq1">Séquentiel</button></span><span class="seg">Lecture : <button class="btn" data-o="full0">Compact</button><button class="btn" data-o="full1">Complet</button></span><span id="cc-dev" class="seg">Affichage : <button class="btn" data-dev="mac">Mac</button><button class="btn" data-dev="ipad">iPad (vertical)</button></span><button class="btn primary" id="cc-go">▶ Démarrer le concert</button></div>
     <p class="legend">Plein écran, jour ou nuit (N). Espace, → ou ↓ (ou pédale de tourne-page) : page ou morceau suivant ; ← ou ↑ : précédent ; toucher à droite / à gauche de la partition. L ou ☰ : liste des morceaux ; numéro + Entrée : aller au morceau ; Début / Fin : premier / dernier. C : décompte (2 mesures) ; M : métronome visuel. Outils en bas de l’écran ; Échap : quitter.</p></section>
 </div>
 </div>
 <div id="concert" hidden><div class="cc-bar" id="cc-head"></div>
-  <div id="cc-body"></div><div class="cc-foot"><button class="btn small" id="cc-list" title="Liste des morceaux (L)" aria-label="Liste des morceaux">☰</button><span id="cc-next"></span><div class="cc-tools"><button class="btn small" id="cc-clic" title="Décompte : 4 clics au tempo (C)">♩ Clic ×4</button><button class="btn small" id="cc-metro" title="Métronome visuel, muet (M)">Métronome</button><button class="btn small" id="cc-seq" title="Affichage : déroulant ou page par page">Déroulant</button><button class="btn small" id="cc-full" title="Lecture : simplifié (rappels) ou complet (rappels développés)">Simplifié</button><button class="btn small" id="cc-dn" title="Jour / nuit (N)">☀ Jour</button><button class="btn small" id="cc-edit" title="Ouvrir ce morceau dans l’Atelier, à cette page">✎ Atelier</button><button class="btn small" id="cc-exit">✕ Quitter</button></div></div></div>
+  <div id="cc-body"></div><div class="cc-foot"><button class="btn small" id="cc-list" title="Liste des morceaux (L)" aria-label="Liste des morceaux">☰</button><span id="cc-next"></span><div class="cc-tools"><button class="btn small" id="cc-clic" title="Décompte : 4 clics au tempo (C)">♩ Clic ×4</button><button class="btn small" id="cc-metro" title="Métronome visuel, muet (M)">Métronome</button><button class="btn small" id="cc-seq" title="Affichage : déroulant ou page par page">Déroulant</button><button class="btn small" id="cc-full" title="Lecture : compact (rappels) ou complet (rappels développés)">Compact</button><button class="btn small" id="cc-dn" title="Jour / nuit (N)">☀ Jour</button><button class="btn small" id="cc-edit" title="Ouvrir ce morceau dans l’Atelier, à cette page">✎ Atelier</button><button class="btn small" id="cc-exit">✕ Quitter</button></div></div></div>
 
 <aside id="panel" hidden></aside>
 <div id="toast" hidden></div>
@@ -1260,7 +1260,7 @@ function generate(){const R3=M.rv>=3;
       if(!ryTxt){const tot=slots.reduce((a,e)=>a+e.tics,0);if(tot!==S.cap)warn(`${tot} tics au lieu de ${S.cap}`);}
       mo.events=slots;{const le=[...slots].reverse().find(x=>x.kind!=='rest');const last=slots[slots.length-1];tieIn=last&&last.kind==='note'&&last.tie?last.pitch:null;}});});
   // mise en page : chaque section commence une ligne
-  const PL=Math.min(+M.parLigne||4,screenPL());let secI=0,curT=+M.tempo||100,curSw=!!M.swing,prevSw=false;
+  const PL=Math.min(4,screenPL());let secI=0,curT=+M.tempo||100,curSw=!!M.swing,prevSw=false;
   M.blocs.forEach((b,bi)=>{
     if(b.t==='section'){const sec=G.secs[secI++];const fois=b.fois>1;if(b.tempo)curT=+b.tempo;if(b.swing==='1')curSw=true;else if(b.swing==='0')curSw=false;sec.swing=curSw;sec.mes.forEach(mo=>mo.swing=curSw);const swMark=curSw!==prevSw?(curSw?'on':'off'):null;prevSw=curSw;sec.tempo=curT;sec.mes.forEach(mo=>mo.tempo=curT);
       sec.mes.forEach((mo,mi)=>{mo.open=mi===0?(fois?'repO':'double'):null;mo.close=mi===sec.mes.length-1?(fois?'repC':'double'):'simple';mo.fois=mi===sec.mes.length-1&&fois?b.fois:0;
@@ -1358,6 +1358,10 @@ function swingSym(x,y,on){const hd=(cx)=>`<ellipse class="swg" cx="${cx}" cy="${
 function natSpan(line){let w=0;line.mes.forEach(mo=>{w+=(mo.open==='repO'?16:mo.open==='double'?8:0)+10+(mo.sigShow?18:0)+(mo.tz?tzW(mo)-18:(mo.pause||mo.err||mo.sim||!mo.events.length)?60:mo.events.reduce((a,e)=>a+(WID[e.d]||38),0))+8;});
   line.rappels.forEach(r=>{w+=r.texte.length*10.5+40;});return w;}
 /* crochet ×N : abscisse commune à toutes les lignes du groupe (première passe de dessin) */
+/* section 171 : besoins de la bande au-dessus des portées, calculés sur toutes les lignes (écart constant) */
+function prepBands(G){if(G._bp)return;G._bp=true;G.lay=G.lay||{};const L=G.lay;L.band=false;L.band2=false;L.raise=false;
+  G.lines.forEach((l,i)=>{try{lineSVG(G,l,i,{mode:'notes',exp:true});}catch(e){}const b=l.bandNeed||{};if(b.band)L.band=true;if(b.band2)L.band2=true;if(b.raise)L.raise=true;});
+  L.tsw=G.lines.some(l=>l.tempo&&l.swMark);}
 function prepCros(G,mode,exp){(G.cros||[]).forEach(g=>{g.X=0;for(let k=g.a;k<=g.b;k++){lineSVG(G,G.lines[k],k,{mode,exp});}let X=0;for(let k=g.a;k<=g.b;k++)X=Math.max(X,G.lines[k].xNat||0);g.X=X;});}
 function linesRange(){if(!sel||sel.t!=='lines'||!lastG)return null;const f=(bi,mi)=>lastG.lines.findIndex(l=>l.bi===bi&&l.mi0===mi);const a=f(sel.bi,sel.mi),b=f(sel.bi2,sel.mi2);if(a<0||b<0)return null;return{lo:Math.min(a,b),hi:Math.max(a,b)};}
 /* menu ×N commun (lignes ou mesures) */
@@ -1406,8 +1410,8 @@ function lineSVG(G,line,li,o){o=o||{mode:'notes'};const mode=o.mode,exp=!!o.exp,
   const showEv=mode!=='structure',showNum=mode==='notes';
   const fois=line.mes.some(mo=>mo.fois&&!mo.secFois&&!mo.m.vo)||line.rappels.some(r=>r.fois>1);const secF=line.mes.length?line.mes[line.mes.length-1].secFois:0;const hasVo=line.mes.some(mo=>mo.m.vo);
   const hasTri=showEv&&line.mes.some(mo=>mo.events.some(e=>e.tri));
-  const Ly=G.lay||{};const top=(showCh?32:18)+(Ly.fois?23:0)+(Ly.tempo?17:0)+(Ly.vo?18:0)+(Ly.tx?16:0)+(Ly.foisUp?10:0)+(Ly.stUp?10:0),bot=top+SS*(n-1),y1=bot+8,y2=bot+30,H=bot+40+(Ly.tri&&showEv?13:0),cy=(top+bot)/2;
-  const left=G.labelW+30;const P=[],pos=[],Pz=[],PB=[];/* section 166 : zones des barres, dessinées en dernier (priorité au clic) */let x=left;const TY=top-17-(Ly.fois?23:0)-(Ly.foisUp?10:0)-(Ly.stUp?10:0);const Ptop=[];
+  const Ly=G.lay||{};/* section 171 : une bande partagée (fins alternées, ×N, textes) ; seconde bande et relèvement seulement si nécessaire ; tempo et swing dans la marge (170) */const BAND=20;const top=Math.max(Ly.tsw?34:Ly.tempo?18:12,12+(Ly.band?BAND:0)+(Ly.band2?BAND:0)+(Ly.raise?10:0)+(!Ly.band&&Ly.stUp?8:0)),bot=top+SS*(n-1),y1=bot+8,y2=bot+30,H0=bot+38+(Ly.tri&&showEv?13:0),cy=(top+bot)/2;let H=H0;
+  const left=G.labelW+30;const P=[],pos=[],Pz=[],PB=[];/* section 166 : zones des barres, dessinées en dernier (priorité au clic) */let x=left;const TY=top-6;const Ptop=[];const BI=[],OBS=[];
   const isS=(t,bi,mi,ei)=>edit&&sel&&sel.t===t&&sel.bi===bi&&(mi==null||sel.mi===mi)&&(ei==null||sel.ei===ei);
   const rapW=r=>Math.max(r.texte.length*10.5+40,(G.staffW||0)/6);const rgPre=line.rappels.filter(r=>r.pre).map(r=>{const w=rapW(r);const g={x0:x,xe:x+w,r,pre:true};x+=w;return g;});
   line.mes.forEach(mo=>{const x0=x;let cur=x0+(mo.open==='repO'?16:mo.open==='double'?8:0)+10+(mo.sigShow?18:0);const geo=[];
@@ -1417,9 +1421,10 @@ function lineSVG(G,line,li,o){o=o||{mode:'notes'};const mode=o.mode,exp=!!o.exp,
   /* toutes les portées ont la même largeur : la dernière barre reste à sa place, seules les lignes de la portée continuent à vide */
   line.xNat=x;/* section 126 : lignes d'un grand crochet : la portée s'arrête au crochet (fin de la plus longue ligne encadrée) */
   if(line.cro&&line.cro.g.X)x=Math.max(x,line.cro.g.X);else if(G.staffW&&(x>left||line.empty)&&x-left<G.staffW-0.5&&!(o.trim&&x>left))x=left+G.staffW;
-  const addBtn=false;const lcb=false;const secF0=line.mes.length?line.mes[line.mes.length-1].secFois:0;line.xEnd=x;const xr=line.cro&&line.cro.g.X?Math.max(x,line.cro.g.X):x;const crw=line.cro?(line.cro.first?26+String(line.cro.fois).length*12+10:22):0;const cw=(xr-x)+crw;const RM=exp?110:120;const W=Math.max(x,left+(G.staffW||0))+RM+(edit?50:0);
-  if(line.swMark){const yS=Math.round(((top-5)+(top-(showCh?32:18)-(Ly.fois?23:0)-15-(Ly.tx?16:0)-(Ly.foisUp?10:0)-(Ly.stUp?10:0)+12))/2);Ptop.push(swingSym(left+2+(line.tempo?String(line.tempo).length*7+34:0),yS,line.swMark==='on').replace('<g class="swing">',`<g class="swing" data-sb="${line.bi}">`));}
-  if(line.tempo){const yT=Math.round(((top-5)+(top-(showCh?32:18)-(Ly.fois?23:0)-15-(Ly.tx?16:0)-(Ly.foisUp?10:0)-(Ly.stUp?10:0)+12))/2);Ptop.push(`<text class="tempo" data-tb="${line.bi}" x="${left+2}" y="${yT}">♩ = ${line.tempo}</text>`);}
+  const addBtn=false;const lcb=false;const secF0=line.mes.length?line.mes[line.mes.length-1].secFois:0;line.xEnd=x;const xr=line.cro&&line.cro.g.X?Math.max(x,line.cro.g.X):x;const crw=line.cro?(line.cro.first?26+String(line.cro.fois).length*12+10:22):0;const cw=(xr-x)+crw;const RM=exp?110:120;const W=Math.max(x,left+(G.staffW||0))+RM+(edit?50:0);/* section 171 : écart minimum = 13 portées au plus par page A4 */{const We=Math.max(x,left+(G.staffW||0))+110,sE=Math.min(1.15,567.28/We);H=Math.max(H0,Math.floor(((841.89-48+0.5)/13-3.05)/sE));}
+  {const mc=Math.max(28,(G.labelW||0)/2);/* section 170 : tempo puis swing, dans la marge, au-dessus de l'étiquette */
+    if(line.swMark)Ptop.push(swingSym(mc-24,top-5,line.swMark==='on').replace('<g class="swing">',`<g class="swing" data-sb="${line.bi}">`));
+    if(line.tempo)Ptop.push(`<text class="tempo" data-tb="${line.bi}" x="${mc}" y="${line.swMark?top-20:top-6}" text-anchor="middle">♩ = ${line.tempo}</text>`);}
   if(edit&&(mode==='rythmes'||mode==='notes'))line.mes.forEach(mo=>{if(mo.sim||mo.tz)return;for(let b=0;b<beatCount(mo.S);b++){const t0=b*mo.S.beat,t1=Math.min(mo.S.cap,t0+mo.S.beat);const xa=xAt(mo,t0),xb=xAt(mo,t1);const on=sel&&(sel.t==='beat'&&sel.bi===mo.bi&&sel.mi===mo.mi&&sel.b===b||sel.t==='brange'&&sel.bi===mo.bi&&sel.mi===mo.mi&&b>=Math.min(sel.b,sel.b2)&&b<=Math.max(sel.b,sel.b2));
     Pz.push(`<rect class="bzone${on?' on':''}" data-bi="${mo.bi}" data-mi="${mo.mi}" data-b="${b}" x="${xa+1}" y="${mode==='notes'?bot+8:top-9}" width="${Math.max(6,xb-xa-2)}" height="${mode==='notes'?y2-bot+6:y2-top+14}" rx="4"/>`);}});
   line.mes.forEach(mo=>{const g=mo.geo;const s=isS('mes',mo.bi,mo.mi);
@@ -1446,11 +1451,11 @@ function lineSVG(G,line,li,o){o=o||{mode:'notes'};const mode=o.mode,exp=!!o.exp,
       P.push(`<g class="sigg" data-gb="${mo.bi}" data-gm="${mo.mi}"><rect class="sigb" x="${sx-9}" y="${top-2}" width="18" height="${bot-top+4}" rx="1.5"/><text class="sig" x="${sx}" y="${cy-2}" text-anchor="middle">${a}</text><text class="sig" x="${sx}" y="${cy+14}" text-anchor="middle">${bb}</text></g>`);}
     if(mo.tz){const mx=(g.x0+g.xe)/2,tt=mo.m.tz||'';if(tt)P.push(`<rect class="bgn" x="${mx-tt.length*6.5-5}" y="${cy-12}" width="${tt.length*13+10}" height="24"/><text class="rap" x="${mx}" y="${cy+7.5}" text-anchor="middle">${esc(tt)}</text>`);else if(edit)P.push(`<text class="mn" x="${mx}" y="${cy+3}" text-anchor="middle">texte</text>`);
       if(edit&&(mode==='structure'||mode==='notes'))P.push(`<rect class="tzr" data-tb="${mo.bi}" data-tm="${mo.mi}" x="${g.xe-4}" y="${top-6}" width="9" height="${bot-top+12}" rx="3"><title>Glisser pour changer la largeur</title></rect>`);return;}
-    if(mo.m.tx&&mo.m.tx.length){const ty=top-17-(Ly.fois?23:0)-(Ly.foisUp?10:0)-(Ly.stUp?10:0);mo.m.tx.forEach((o,k)=>{const tx=xAt(mo,Math.min(o.c,Math.max(0,mo.S.cap/24-1))*24);const w=String(o.t).length*6.7+6;
-      P.push(edit?`<g class="txa" data-tb="${mo.bi}" data-tm="${mo.mi}" data-tk="${k}"><rect x="${tx-3}" y="${ty-11}" width="${w}" height="15" rx="3"/><text class="txl" x="${tx}" y="${ty}">${esc(o.t)}</text></g>`:`<text class="txl" x="${tx}" y="${ty}">${esc(o.t)}</text>`);});}
+    if(mo.m.tx&&mo.m.tx.length){mo.m.tx.forEach((o,k)=>{const tx=xAt(mo,Math.min(o.c,Math.max(0,mo.S.cap/24-1))*24);const w=String(o.t).length*6.7+6;
+      BI.push({a:tx-3,b:tx-3+w,d:dy=>{const ty=top-6-dy;return edit?`<g class="txa" data-tb="${mo.bi}" data-tm="${mo.mi}" data-tk="${k}"><rect x="${tx-3}" y="${ty-11}" width="${w}" height="15" rx="3"/><text class="txl" x="${tx}" y="${ty}">${esc(o.t)}</text></g>`:`<text class="txl" x="${tx}" y="${ty}">${esc(o.t)}</text>`;}});});}
     /* section 125 : ×N centré sur l'axe de la double barre, à une hauteur de chiffre au-dessus de la portée */
-    if(foisN(mo)){const isSec=!(mo.fois>1&&!mo.secFois);P.push(`<text class="fois${edit?' fx':''}" data-fx="${isSec?'sec':'mes'}" data-fb="${mo.bi}" data-fm="${mo.mi}" x="${g.xe-2.5}" y="${top-14-(foisHigh(mo)?10:0)}" text-anchor="middle">×${foisN(mo)}</text>`);}
-    if(mo.sim!=='p'&&edit&&SHOWNUM){const nx0=g.x0+(mo.open==='repO'?16:mo.open?8:0)+3,nw=String(mo.num).length*5.4+6;
+    if(foisN(mo)){const isSec=!(mo.fois>1&&!mo.secFois),fx=g.xe-2.5,fw=String(foisN(mo)).length*9+12;BI.push({a:fx-fw/2,b:fx+fw/2,d:dy=>`<text class="fois${edit?' fx':''}" data-fx="${isSec?'sec':'mes'}" data-fb="${mo.bi}" data-fm="${mo.mi}" x="${fx}" y="${top-5-dy}" text-anchor="middle">×${foisN(mo)}</text>`});}
+    if(mo.sim!=='p'&&edit&&SHOWNUM){const nx0=g.x0+(mo.open==='repO'?16:mo.open?8:0)+3,nw=String(mo.num).length*5.4+6;OBS.push([nx0-3,nx0+nw]);
       P.push(edit?`<g class="mnum${isS('mes',mo.bi,mo.mi)?' on':''}" data-bi="${mo.bi}" data-mi="${mo.mi}"><title>Mesure ${mo.num}</title><rect x="${nx0-3}" y="${top-14}" width="${nw}" height="12" rx="3"/><text class="mn" x="${nx0}" y="${top-5}">${mo.num}</text></g>`:`<text class="mn" x="${nx0}" y="${top-5}">${mo.num}</text>`);}
     if(mo.sim){const mx=mo.sim==='p'?g.x0:(g.x0+g.xe)/2;
       if(mo.sim===1)P.push(`<rect class="bgn" x="${mx-10}" y="${cy-10}" width="20" height="20"/><line class="sim" x1="${mx-7}" y1="${cy+7}" x2="${mx+7}" y2="${cy-7}"/><circle class="rhf" cx="${mx-6}" cy="${cy-5}" r="2.1"/><circle class="rhf" cx="${mx+6}" cy="${cy+5}" r="2.1"/>`);
@@ -1477,7 +1482,7 @@ function lineSVG(G,line,li,o){o=o||{mode:'notes'};const mode=o.mode,exp=!!o.exp,
           if(e.gr.sl)parts.push(`<line class="tie" x1="${gx+gw/2-1}" y1="${gy+3}" x2="${cx-tw/2+1}" y2="${y-3}"/>`);
           else parts.push(`<path class="tie" d="M${gx-1},${gy-6} Q${(gx+cx)/2},${Math.min(gy,y)-12} ${cx-1},${y-7}"/>`);}
         if(e.kind==='note')(e.xs||[]).forEach(z=>{const yy=top+(z.corde-1)*SS,tt=String(z.case),ww=tt.length*9.9+4;parts.push(`<rect class="bgn" x="${cx-ww/2}" y="${yy-8}" width="${ww}" height="16"/><text class="tn" x="${cx}" y="${yy+6.9}" text-anchor="middle">${tt}</text>`);});
-        if(e.st){const yh=Math.min(y,...(e.kind==='note'?(e.xs||[]).map(z=>top+(z.corde-1)*SS):[]));parts.push(`<circle class="dot" cx="${cx}" cy="${yh-1.5*SS}" r="1.6"/>`);}if(e.se&&e.kind==='note'){const xa=cx-tw/2-11,xb=cx-tw/2-1;parts.push(`<line class="tie" x1="${xa}" y1="${e.se==='b'?y+5:y-5}" x2="${xb}" y2="${e.se==='b'?y-1:y+1}"/>`);}if(e.kind==='note')parts.push(ornSVG(e,cx,y,tw,top,SS,g,gi));pos.push({e,cx,y});}
+        if(e.st){const yh=Math.min(y,...(e.kind==='note'?(e.xs||[]).map(z=>top+(z.corde-1)*SS):[]));if(yh-1.5*SS<top-3)OBS.push([cx-4,cx+4]);parts.push(`<circle class="dot" cx="${cx}" cy="${yh-1.5*SS}" r="1.6"/>`);}if(e.se&&e.kind==='note'){const xa=cx-tw/2-11,xb=cx-tw/2-1;parts.push(`<line class="tie" x1="${xa}" y1="${e.se==='b'?y+5:y-5}" x2="${xb}" y2="${e.se==='b'?y-1:y+1}"/>`);}if(e.kind==='note'){parts.push(ornSVG(e,cx,y,tw,top,SS,g,gi));if(e.bd&&y-SS*1.2<top)OBS.push([cx,cx+tw/2+18]);if(e.vb){const nx=g.geo[gi+1];OBS.push([cx-4,nx&&nx.cx?nx.cx-9:g.xe-6]);}}pos.push({e,cx,y});}
       else{const y=cy;if(e.kind==='morte')parts.push(`<rect class="bgn" x="${cx-8}" y="${y-8}" width="16" height="16"/><text class="tn" x="${cx}" y="${y+6.9}" text-anchor="middle">x</text>`);
 
         if(e.st)parts.push(`<circle class="dot" cx="${cx}" cy="${y-8}" r="1.6"/>`);if(e.se&&e.kind==='note')parts.push(`<line class="tie" x1="${cx-15}" y1="${e.se==='b'?y+5:y-5}" x2="${cx-6}" y2="${e.se==='b'?y-1:y+1}"/>`);if(e.kind==='note')parts.push(ornSVG(e,cx,y,12,top,SS,g,gi));pos.push({e,cx,y});}
@@ -1515,10 +1520,14 @@ function lineSVG(G,line,li,o){o=o||{mode:'notes'};const mode=o.mode,exp=!!o.exp,
   rgeo.forEach((g,ri)=>{const mx=(g.x0+g.xe)/2;const s=isS('rap',g.r.bi);
     if(ri===0||rgeo[ri-1].xe!==g.x0)P.push(bar(g.x0+2,'double',top,bot,n,SS));if(!(g.pre&&line.mes.length&&(!rgeo[ri+1]||!rgeo[ri+1].pre)))P.push(bar(g.xe-4,'double',top,bot,n,SS));
     P.push(`<g class="${edit?'rap-g':''}" data-bi="${g.r.bi}" data-ty="${TY}" data-left="${left}">${edit?`<rect class="${s?'msel':'mhit'}" x="${g.x0+6}" y="${top-6}" width="${g.xe-g.x0-12}" height="${bot-top+12}" rx="3"/>`:''}<rect class="bgn" x="${mx-g.r.texte.length*5.25-5}" y="${cy-10}" width="${g.r.texte.length*10.5+10}" height="20"/><text class="rap rapn" x="${mx}" y="${cy+6}" text-anchor="middle">${esc(g.r.texte)}</text></g>`);
-    if(g.r.fois>1)P.push(`<text class="fois${edit?' fx':''}" data-fx="rap" data-fb="${g.r.bi}" x="${g.xe-2.25}" y="${top-14}" text-anchor="middle">×${g.r.fois}</text>`);});
-  if(hasVo){const yv=top-(showCh?32:18)-(Ly.fois?23:0)-15-(Ly.tx?16:0)-(Ly.foisUp?10:0)-(Ly.stUp?10:0);let k=0;while(k<line.mes.length){const mo=line.mes[k];if(!mo.m.vo){k++;continue;}let e=k;while(e+1<line.mes.length&&line.mes[e+1].m.vo===mo.m.vo)e++;
-    const xa=mo.geo.x0+3,xb=line.mes[e].geo.xe-3,me=line.mes[e];const closed=me.voNext!==mo.m.vo;
-    P.push(`<path class="volta" d="M${xa},${yv+14} V${yv} H${xb}${closed?` V${yv+14}`:''}"/><text class="vnum" data-vb="${mo.bi}" data-vm="${mo.mi}" data-ve="${line.mes[e].mi}" x="${xa+5}" y="${yv+12}">${esc(voList(mo.m.vo).join(','))}</text>`);k=e+1;}}
+    if(g.r.fois>1){const fx=g.xe-2.25,fw=String(g.r.fois).length*9+12;BI.push({a:fx-fw/2,b:fx+fw/2,d:dy=>`<text class="fois${edit?' fx':''}" data-fx="rap" data-fb="${g.r.bi}" x="${fx}" y="${top-5-dy}" text-anchor="middle">×${g.r.fois}</text>`});}});
+  if(hasVo){let k=0;while(k<line.mes.length){const mo=line.mes[k];if(!mo.m.vo){k++;continue;}let e=k;while(e+1<line.mes.length&&line.mes[e+1].m.vo===mo.m.vo)e++;
+    const xa=mo.geo.x0+3+(edit&&SHOWNUM&&mo.sim!=='p'?(mo.open==='repO'?16:mo.open?8:0)+String(mo.num).length*5.4+8:0),xb=line.mes[e].geo.xe-3,me=line.mes[e];const closed=me.voNext!==mo.m.vo,mi0=mo.mi,mi1=me.mi,bi0=mo.bi;
+    /* section 171 : crochet bas (10) collé à sa portée, numéro dedans */
+    BI.push({a:xa,b:xb,vo:1,d:dy=>{const yv=top-16-dy;return`<path class="volta" d="M${xa},${yv+12} V${yv} H${xb}${closed?` V${yv+12}`:''}"/><text class="vnum" data-vb="${bi0}" data-vm="${mi0}" data-ve="${mi1}" x="${xa+4}" y="${yv+11}">${esc(voList(mo.m.vo).join(','))}</text>`;}});k=e+1;}}
+  /* section 171 : placement des indications de la bande (niveau 0, sinon niveau 1 s'il y a chevauchement ; relèvement local au-dessus d'un staccato, tiré ou vibrato) */
+  {const lv0=[];let b2=false,rs=false;BI.sort((p,q)=>p.a-q.a).forEach(it=>{const ov=(a,b)=>it.a<b-1&&it.b>a+1;let L=lv0.some(o=>ov(o.a,o.b))?1:0;if(!L)lv0.push(it);else b2=true;
+      const up=!L&&OBS.some(o=>ov(o[0],o[1]));if(up)rs=true;P.push(it.d(L*BAND+(up?10:0)));});line.bandNeed={band:BI.length>0,band2:b2,raise:rs};}
   if(line.cro){const xc=xr+12,c=line.cro;const ya=c.first?top-6:-14,yb=c.last?bot+6:H+14;
     P.push(`<path class="cro" d="M${c.first?xc-6:xc},${ya}${c.first?` H${xc}`:''} V${yb}${c.last?` H${xc-6}`:''}"/>`);if(c.first&&c.fois>1)P.push(`<text class="fois${edit?' fx':''}" data-fx="cro" data-fl="${li}" x="${xc+6}" y="${top+8}">×${c.fois}</text>`);}
 
@@ -1582,10 +1591,10 @@ function atelierPagesView(){const tabs=[...document.querySelectorAll('#lines > .
   const b=$('#b-seq');b.setAttribute('aria-pressed',ASEQ);b.disabled=!aPortrait();b.title=aPortrait()?'Affichage page par page (comme le PDF)':'Page par page : seulement en portrait';
   $('#pgnav').hidden=!sq;$('#pg-n').textContent=`page ${APG+1} / ${APAGES.length}`;$('#pg-prev').disabled=APG<=0;$('#pg-next').disabled=APG>=APAGES.length-1;}
 function renderScore(){const G=generate();lastG=G;renderSum();setTimeout(applyZoom,0);
-  G.labelW=Math.max(0,...G.lines.filter(l=>l.first).map(l=>labelW(l.label||'SECTION')+6));G.labN=Math.max(1,...G.lines.filter(l=>l.first).map(l=>splitLabel(l.label||'SECTION').length));
+  G.labelW=Math.max(0,...G.lines.filter(l=>l.first).map(l=>labelW(l.label||'SECTION')+6),...G.lines.filter(l=>l.tempo||l.swMark).map(l=>l.swMark?56:String(l.tempo).length*7.5+30));G.labN=Math.max(1,...G.lines.filter(l=>l.first).map(l=>splitLabel(l.label||'SECTION').length));
   document.querySelectorAll('.layers [data-l]').forEach(b=>b.setAttribute('aria-selected',b.dataset.l===layer));
   $('#modehint').textContent=HELP_TXT;$('#structadd').hidden=true;
-  layer='notes';atelierPages(G);$('#lines').innerHTML=G.lines.map((l,i)=>`<div class="tab${l.cro?' incro':''}">${lineSVG(G,l,i,{mode:layer})}</div>`).join('')||'<p class="legend">Ajoutez une section.</p>';
+  layer='notes';prepBands(G);atelierPages(G);$('#lines').innerHTML=G.lines.map((l,i)=>`<div class="tab${l.cro?' incro':''}">${lineSVG(G,l,i,{mode:layer})}</div>`).join('')||'<p class="legend">Ajoutez une section.</p>';
   $('#alerts').innerHTML=(G.alerts.length>1?`<li class="ahead"><button class="btn small" data-ignall title="Supprime définitivement toutes ces remarques">Tout ignorer</button></li>`:'')+
     G.alerts.map((a,i)=>`<li data-bi="${a.bi==null?'':a.bi}" data-mi="${a.mi==null?'':a.mi}">${esc(a.msg)}${a.fix?`<button class="btn small afix" data-fx="${i}">Appliquer ${esc(a.fix.label)}</button>`:''}<button class="btn small afix" data-ign="${i}">Ignorer</button></li>`).join('')+
     (G.ignored.length?`<li class="ahead"><button class="btn small" data-showign>${showIgn?'Masquer':'Afficher'} les remarques ignorées (${G.ignored.length})</button></li>`+(showIgn?G.ignored.map((a,i)=>`<li class="ignd">${esc(a.msg)}<button class="btn small afix" data-rest="${i}">Rétablir</button></li>`).join(''):''):'');
@@ -1597,7 +1606,7 @@ function renderSum(){const pre={standard:'',dropd:'Drop D',demi:'½ ton plus bas
   $('#ssum').textContent=[M.titre||'Sans titre',`♩ = ${M.tempo}`,`${M.signature.temps}/${M.signature.unite}`,`${M.cordes} cordes`+(pre?' · '+pre:''),+M.capo?'Capo '+M.capo:'',M.swing?'Swing':''].filter(Boolean).join(' · ');}
 function setSettings(open){$('#settings').classList.toggle('closed',!open);$('#b-stog').setAttribute('aria-expanded',open);try{localStorage.setItem('atelier-reglages',open?'1':'0');}catch(e){}}
 function renderHeader(){renderSum();$('#p-titre').value=M.titre||'';$('#p-sous').value=M.sous_titre||'';$('#p-tempo').value=M.tempo;$('#p-cordes').value=M.cordes;$('#p-preset').value=M.preset;$('#p-capo').value=String(+M.capo||0);
-  $('#p-sig').value=`${M.signature.temps}/${M.signature.unite}`;$('#p-expert').checked=!!M.expert;$('#p-swing').checked=!!M.swing;$('#p-pl').value=String(M.parLigne||4);}
+  $('#p-sig').value=`${M.signature.temps}/${M.signature.unite}`;$('#p-expert').checked=!!M.expert;$('#p-swing').checked=!!M.swing;}
 
 /* ---------- Rythmes types d'une mesure ---------- */
 const RP_LAB={style:'Rythme du style',pause:'Mesure de silence',n:'Noires',c:'Croches',b:'Blanches',r:'Ronde'};
@@ -2016,7 +2025,7 @@ function renderPanel0(tgt){const p=tgt||$('#panel');const S=lastG.S,tun=lastG.tu
       <h3>Ajouter des mesures après</h3><div class="prow">${[1,2,3,4].map(n=>`<button class="btn" data-pa="rmes" data-k="${n}">${n}</button>`).join('')}<input id="pr-nx" type="number" min="1" max="64" placeholder="autre" style="width:5em"><button class="btn" data-pa="rmesx">Ajouter</button></div>
       <h3>Presse-papiers</h3><div class="prow"><button class="btn" data-pa="rcopy">Copier le rappel</button>${CB&&CB.k==='rap'?`<button class="btn" data-pa="rpaste">Coller le ${esc(cbLab())} après</button>`:''}</div></div>`;p.innerHTML=`<div class="pin">${h}</div>`;return;}
   const mo=findMo(sel.bi,sel.mi);if(!mo){closePanel();return;}const m=b.mesures[sel.mi];
-  if(sel.t==='line'){const line=lastG.lines.find(l=>l.bi===sel.bi&&l.mi0===sel.mi);const PL=+M.parLigne||4;const rest=b.mesures.length-sel.mi;
+  if(sel.t==='line'){const line=lastG.lines.find(l=>l.bi===sel.bi&&l.mi0===sel.mi);const PL=4;const rest=b.mesures.length-sel.mi;
     const n0=line?line.mes.length:PL;const mx=Math.min(16,rest);
     h=head('Ligne',`Mesures ${mo.num} à ${mo.num+n0-1}`)+`<div class="pgrid"><div class="oneline"><label>Mesures sur cette ligne<select id="pl-n"><option value=""${m.lc?'':' selected'}>${Math.min(PL,rest)} (par défaut)</option>${Array.from({length:mx},(_,i)=>i+1).map(k=>`<option value="${k}"${+m.lc===k?' selected':''}>${k}</option>`).join('')}</select></label></div>
       <p class="note">Les lignes suivantes de la section sont décalées d’autant. Le nombre par défaut se règle dans « Réglages par défaut ».</p></div>`;
@@ -2230,7 +2239,7 @@ function lineMenu(el){closeLineMenu();const bi=+el.dataset.bi,mi=+el.dataset.mi;
   d.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.disabled)return;closeLineMenu();
     if(t.dataset.op==='set'){const k=+t.dataset.k;return mutate(()=>{m.lc=k;},`${k} mesure${k>1?'s':''} sur cette ligne`);}
     const op=+t.dataset.op;
-    mutate(()=>{m.lc=op===0?null:Math.max(1,Math.min(rest,n+op));if(m.lc===(Math.min(+M.parLigne||4,rest))&&op!==0)m.lc=m.lc;},op===0?'Nombre de mesures par défaut':`${Math.max(1,Math.min(rest,n+op))} mesure${n+op>1?'s':''} sur cette ligne`);});
+    mutate(()=>{m.lc=op===0?null:Math.max(1,Math.min(rest,n+op));if(m.lc===(Math.min(4,rest))&&op!==0)m.lc=m.lc;},op===0?'Nombre de mesures par défaut':`${Math.max(1,Math.min(rest,n+op))} mesure${n+op>1?'s':''} sur cette ligne`);});
   const f=d.querySelector('button:not([disabled])');if(f)f.focus({preventScroll:true});}
 document.addEventListener('click',e=>{if(!e.target.closest('#lmenu')&&!e.target.closest('.lcnt')&&!e.target.closest('.lstart')&&!e.target.closest('.fixb'))closeLineMenu();if(!e.target.closest('#rmenu')&&!e.target.closest('.bzone')&&!e.target.closest('.ev')&&!e.target.closest('#lmenu')){closeBeatMenu();rmForget();}if(!e.target.closest('#amenu')&&!e.target.closest('.chn')&&!e.target.closest('.cband')&&!e.target.closest('[data-pa="aadd"]'))closeAccMenu();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(document.getElementById('lmenu')||document.getElementById('amenu')||document.getElementById('rmenu'))){e.stopImmediatePropagation();closeLineMenu();closeAccMenu();closeBeatMenu();rmForget();}},true);
@@ -2313,7 +2322,7 @@ $('#alerts').addEventListener('click',ev=>{const T=ev.target;
 /* Partition : réglages généraux */
 const pf=(id,fn)=>$(id).addEventListener('change',e=>mutate(()=>fn(e.target)));
 pf('#p-titre',t=>M.titre=t.value);pf('#p-sous',t=>M.sous_titre=t.value);pf('#p-tempo',t=>M.tempo=Math.max(30,Math.min(300,+t.value||100)));
-$('#p-swing').addEventListener('change',e=>mutate(()=>{M.swing=e.target.checked;},e.target.checked?'Swing : croches jouées en ternaire':'Binaire'));pf('#p-cordes',t=>M.cordes=+t.value);pf('#p-preset',t=>M.preset=t.value);pf('#p-capo',t=>M.capo=+t.value||0);$('#p-expert').addEventListener('change',e=>{mutate(()=>{M.expert=e.target.checked;},e.target.checked?'Mode expert activé : réglages sur l’étiquette de chaque section':'Mode expert désactivé');});pf('#p-pl',t=>M.parLigne=+t.value);
+$('#p-swing').addEventListener('change',e=>mutate(()=>{M.swing=e.target.checked;},e.target.checked?'Swing : croches jouées en ternaire':'Binaire'));pf('#p-cordes',t=>M.cordes=+t.value);pf('#p-preset',t=>M.preset=t.value);pf('#p-capo',t=>M.capo=+t.value||0);$('#p-expert').addEventListener('change',e=>{mutate(()=>{M.expert=e.target.checked;},e.target.checked?'Mode expert activé : réglages sur l’étiquette de chaque section':'Mode expert désactivé');});
 pf('#p-sig',t=>{const [a,b]=t.value.split('/').map(Number);M.signature={temps:a,unite:b};});
 function undo(){if(!hist.length)return;fut.push(JSON.stringify(M));M=JSON.parse(hist.pop());persist();hideP();renderHeader();renderAll();toast('Annulé');}
 function redo(){if(!fut.length)return;hist.push(JSON.stringify(M));M=JSON.parse(fut.pop());persist();hideP();renderHeader();renderAll();toast('Rétabli');}
@@ -2589,7 +2598,7 @@ $('#a-scope').addEventListener('change',()=>{if(Player.playing)stopPlay();});
 
 /* ===================== Export SVG et PDF ===================== */
 const EXPORT_CSS=`.st{stroke:#8B95A4;stroke-width:1}.bar{stroke:#17202C;stroke-width:1.1}.barT{stroke:#17202C;stroke-width:3.2}.dot,.rhf,.rsf{fill:#17202C}.tn{font:700 19.5px 'Barlow Semi Condensed','Arial Narrow','Helvetica Neue',Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;fill:#17202C}.tng{font:600 10px 'Barlow Semi Condensed','Arial Narrow',Helvetica,Arial,sans-serif;fill:#17202C}.swg{fill:#17202C}.swgl{stroke:#17202C;stroke-width:1.1;fill:none}.bgn{fill:#fff}.sn{font:500 9px Helvetica,Arial,sans-serif;fill:#5A6676}.mn{font:500 8.5px Menlo,"Courier New",monospace;fill:#5A6676}.txl{font:600 11px Menlo,"Courier New",monospace;fill:#17202C}.chd{font:600 11px Helvetica,Arial,sans-serif;fill:#17202C}.lbl{fill:#17202C}.lblt{font:700 17px Helvetica,Arial,sans-serif;fill:#17202C}.lblbox{fill:none}.rap{font:700 17px Helvetica,Arial,sans-serif;fill:#17202C}.fois{font:700 21px Helvetica,Arial,sans-serif;fill:#17202C}.rh,.rs,.tie{stroke:#17202C;fill:none}.rh{stroke-width:1.2}.rs{stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.tie{stroke-width:1}.volta,.cro{stroke:#17202C;stroke-width:1.3;fill:none}.vnum{font:700 12px Helvetica,Arial,sans-serif;fill:#17202C}.sim{stroke:#17202C;stroke-width:2.6;stroke-linecap:round}.hit,.mhit,.hov,.msel,.doute,.nsel,.mhit-a{fill:none;stroke:none}.tempo{font:700 12.5px Helvetica,Arial,sans-serif;fill:#17202C}.sig{font:700 16px Helvetica,Arial,sans-serif;fill:#fff}.sigb{fill:#17202C}.kch{font:italic 600 9.5px Helvetica,Arial,sans-serif;fill:#5A6676}.hdr{font:500 10px Helvetica,Arial,sans-serif;fill:#17202C}.hdrt{font:700 11px Helvetica,Arial,sans-serif;fill:#17202C}`;
-function exportLines(eo){eo=eo||{};const keep=sel;sel=null;const G=lastG;const kw=G.labelW;G.labelW=Math.max(0,...G.lines.filter(l=>l.label).map(l=>labelW(l.label)+6));G.labN=Math.max(1,...G.lines.filter(l=>l.label).map(l=>splitLabel(l.label).length));
+function exportLines(eo){eo=eo||{};const keep=sel;sel=null;const G=lastG;prepBands(G);const kw=G.labelW;G.labelW=Math.max(0,...G.lines.filter(l=>l.label).map(l=>labelW(l.label)+6),...G.lines.filter(l=>l.tempo||l.swMark).map(l=>l.swMark?56:String(l.tempo).length*7.5+30));G.labN=Math.max(1,...G.lines.filter(l=>l.label).map(l=>splitLabel(l.label).length));
   prepCros(G,'notes',true);const out=G.lines.map((l,i)=>{const s=lineSVG(G,l,i,{mode:'notes',exp:true,trim:!!eo.trim});const m=s.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
     return{W:+m[1],H:+m[2],svg:s,inner:s.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,''),l};});sel=keep;G.labelW=kw;return out;}
 function headerBits(){const tun=TUNINGS[M.preset][M.cordes];const extra=[];
@@ -2610,7 +2619,7 @@ function pageGroups(L){return pageSplit(L);}
 /* section 162 : nombre minimum de pages ; parmi ces découpages, le moins de sections coupées ; puis la coupure qui garde le plus de lignes ensemble, la plus tôt ; puis pages remplies d'abord */
 function pageSplit(L){const PW=595.28,PH=841.89,mg=14,top=34,avail=PH-top-mg,NL=99,gap=3;const n=L.length;if(!n)return[];
   const maxW=Math.max(...L.map(l=>l.W)),maxH=Math.max(...L.map(l=>l.H));const s=Math.min(1.15,(PW-2*mg)/maxW);const lh=maxH*s+gap;
-  const cap=Math.max(1,Math.min(NL,Math.floor((avail+0.5)/lh)));
+  const cap=Math.max(1,Math.min(NL,13,Math.floor((avail+0.5)/lh)));
   const gid=[];let g=-1;L.forEach((l,i)=>{if(i===0||!(l.l.bi===L[i-1].gb||!l.l.mes.length)){g++;l.gb=l.l.bi;}else l.gb=L[i-1].gb;gid.push(g);});
   const gS=[],gE=[];gid.forEach((x,i)=>{if(gS[x]==null)gS[x]=i;gE[x]=i;});
   const better=(a,b)=>!b||a.p<b.p||(a.p===b.p&&(a.c<b.c||(a.c===b.c&&(a.f<b.f||(a.f===b.f&&a.w<b.w)))));
@@ -3279,7 +3288,7 @@ function ccLayout(){if(!CC)return;const b=$('#cc-body'),ps=ccPages();const sq=cc
   if(sq&&ps[CC.pg]){b.style.setProperty('--ccz',1);const h=ps[CC.pg].offsetHeight;const fit=Math.min(1,(b.clientHeight-12)/Math.max(1,h));b.style.setProperty('--ccz',fit*CCZ);b.scrollTop=0;}
   else b.style.setProperty('--ccz',CCZ);
   const sb=$('#cc-seq');if(sb){sb.textContent=CC.seq?'Séquentiel':'Déroulant';sb.disabled=!ccPortrait();sb.title=ccPortrait()?'Affichage : déroulant ou page par page':'Page par page : seulement en portrait';}
-  const fb=$('#cc-full');if(fb)fb.textContent=CC.full?'Complet':'Simplifié';ccPageUI();}
+  const fb=$('#cc-full');if(fb)fb.textContent=CC.full?'Complet':'Compact';ccPageUI();}
 /* section 134 : barre du bas masquée 2 s après la dernière interaction */
 function ccFootShow(){const f=$('.cc-foot');if(!f||!CC)return;f.classList.remove('hid');clearTimeout(CC.ft);CC.ft=setTimeout(()=>{if(!CC||ccListOpen()||f.matches(':hover'))return ccFootShow();f.classList.add('hid');},2000);}
 /* section 124 : tourner les pages comme dans le PDF (une page plus haute que l'écran défile d'abord) */
@@ -3378,7 +3387,7 @@ async function idbGet(k){try{const d=await idb();return await new Promise((ok,ko
     let sl=-1,sp=-1;arr.forEach((a,i)=>{const k=a.indexOf(d.mi);if(k>=0){sl=i;sp=k;}});let pos=d.t.pos;if(sl===tl&&pos>sp)pos--;
     if(sl===tl&&pos===sp)return;tag.add(arr[sl]);tag.add(arr[tl]);arr[sl].splice(sp,1);arr[tl].splice(pos,0,d.mi);const lines=arr.filter(a=>a.length);
     mutate(()=>{const b=M.blocs[d.bi],old=b.mesures.slice();b.mesures=lines.flat().map(i=>old[i]);b.mesures.forEach(m=>m.lc=null);
-      const PL=Math.min(+M.parLigne||4,screenPL());let restR=b.mesures.filter(m=>m.tz==null).length;lines.forEach(a=>{const ms=a.map(i=>old[i]);ms.forEach((m,k)=>{if(m.tz!=null)m.tzn=k===0;});const r=ms.filter(m=>m.tz==null).length;if(r&&(tag.has(a)||r!==Math.min(PL,restR)))ms[0].lc=r;restR-=r;});
+      const PL=Math.min(4,screenPL());let restR=b.mesures.filter(m=>m.tz==null).length;lines.forEach(a=>{const ms=a.map(i=>old[i]);ms.forEach((m,k)=>{if(m.tz!=null)m.tzn=k===0;});const r=ms.filter(m=>m.tz==null).length;if(r&&(tag.has(a)||r!==Math.min(PL,restR)))ms[0].lc=r;restR-=r;});
       sel={t:'mes',bi:d.bi,mi:lines.flat().indexOf(d.mi)};},'Mesure déplacée');};
   window.addEventListener('pointerup',()=>end(true));window.addEventListener('pointercancel',()=>end(false));
   document.addEventListener('keydown',e=>{if(D&&D.on&&e.key==='Escape'){e.stopImmediatePropagation();end(false);}},true);}
