@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 126 -->
+<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 127 -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atelier basse"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#17202C">
 </head><body>
 <title>Atelier de lignes de basse</title>
@@ -323,12 +323,12 @@ ol.setl li.sel{border-color:var(--accent);background:var(--accent-soft)}ol.setl 
 </div>
 <div data-view="concert" hidden>
   <section class="card"><h2 class="cap">Concert</h2>
-    <div class="invf"><label>Setlist <select id="cc-sel"></select></label><span id="cc-opts" class="seg">Affichage : <button class="btn" data-o="seq0">Déroulant</button><button class="btn" data-o="seq1">Séquentiel</button></span><span class="seg">Lecture : <button class="btn" data-o="full0">Compact</button><button class="btn" data-o="full1">Complet</button></span><span id="cc-dev" class="seg">Affichage : <button class="btn" data-dev="mac">Mac</button><button class="btn" data-dev="ipad">iPad (vertical)</button></span><button class="btn primary" id="cc-go">▶ Démarrer le concert</button></div>
+    <div class="invf"><label>Setlist <select id="cc-sel"></select></label><span id="cc-opts" class="seg">Affichage : <button class="btn" data-o="seq0">Déroulant</button><button class="btn" data-o="seq1">Page</button></span><span class="seg">Lecture : <button class="btn" data-o="full0">Compact</button><button class="btn" data-o="full1">Complet</button></span><span id="cc-dev" class="seg">Affichage : <button class="btn" data-dev="mac">Mac</button><button class="btn" data-dev="ipad">iPad (vertical)</button></span><button class="btn primary" id="cc-go">▶ Démarrer le concert</button></div>
     <p class="legend">Plein écran, jour ou nuit (N). Espace, → ou ↓ (ou pédale de tourne-page) : page ou morceau suivant ; ← ou ↑ : précédent ; toucher à droite / à gauche de la partition. L ou ☰ : liste des morceaux ; numéro + Entrée : aller au morceau ; Début / Fin : premier / dernier. C : décompte (2 mesures) ; M : métronome visuel. Outils en bas de l’écran ; Échap : quitter.</p></section>
 </div>
 </div>
 <div id="concert" hidden><div class="cc-bar" id="cc-head"></div>
-  <div id="cc-body"></div><div class="cc-foot"><button class="btn small" id="cc-list" title="Liste des morceaux (L)" aria-label="Liste des morceaux">☰</button><span id="cc-next"></span><div class="cc-tools"><button class="btn small" id="cc-clic" title="Décompte : 4 clics au tempo (C)">♩ Clic ×4</button><button class="btn small" id="cc-metro" title="Métronome visuel, muet (M)">Métronome</button><button class="btn small" id="cc-seq" title="Affichage : déroulant ou page par page">Déroulant</button><button class="btn small" id="cc-full" title="Lecture : compact (rappels) ou complet (rappels développés)">Compact</button><button class="btn small" id="cc-dn" title="Jour / nuit (N)">☀ Jour</button><button class="btn small" id="cc-mic" title="Commandes vocales : dire le nom d’un bouton" hidden>🎤</button><button class="btn small" id="cc-edit" title="Ouvrir ce morceau dans l’Atelier, à cette page">✎ Atelier</button><button class="btn small" id="cc-exit">✕ Quitter</button></div></div></div>
+  <div id="cc-body"></div><div class="cc-foot"><button class="btn small" id="cc-list" title="Liste des morceaux (L)" aria-label="Liste des morceaux">☰ Liste</button><span id="cc-next"></span><div class="cc-tools"><button class="btn small" id="cc-clic" title="Décompte : 4 clics au tempo (C)">♩ Clic ×4</button><button class="btn small" id="cc-metro" title="Métronome visuel, muet (M)">Métronome</button><button class="btn small" id="cc-seq" title="Affichage : déroulant ou page par page">Déroulant</button><button class="btn small" id="cc-full" title="Lecture : compact (rappels) ou complet (rappels développés)">Compact</button><button class="btn small" id="cc-dn" title="Jour / nuit (N)">☀ Jour</button><button class="btn small" id="cc-mic" title="Commandes vocales : dire le nom d’un bouton" hidden>🎤</button><button class="btn small" id="cc-edit" title="Ouvrir ce morceau dans l’Atelier, à cette page">✎ Atelier</button><button class="btn small" id="cc-exit">✕ Quitter</button></div></div></div>
 
 <aside id="panel" hidden></aside>
 <div id="toast" hidden></div>
@@ -3295,7 +3295,7 @@ function ccLayout(){if(!CC)return;const b=$('#cc-body'),ps=ccPages();const sq=cc
   ps.forEach((p,i)=>p.hidden=sq&&i!==CC.pg);
   if(sq&&ps[CC.pg]){b.style.setProperty('--ccz',1);const h=ps[CC.pg].offsetHeight;const fit=Math.min(1,(b.clientHeight-12)/Math.max(1,h));b.style.setProperty('--ccz',fit*CCZ);b.scrollTop=0;}
   else b.style.setProperty('--ccz',CCZ);
-  const sb=$('#cc-seq');if(sb){sb.textContent=CC.seq?'Séquentiel':'Déroulant';sb.disabled=!ccPortrait();sb.title=ccPortrait()?'Affichage : déroulant ou page par page':'Page par page : seulement en portrait';}
+  const sb=$('#cc-seq');if(sb){sb.textContent=CC.seq?'Page':'Déroulant';sb.disabled=!ccPortrait();sb.title=ccPortrait()?'Affichage : déroulant ou page par page':'Page par page : seulement en portrait';}
   const fb=$('#cc-full');if(fb)fb.textContent=CC.full?'Complet':'Compact';ccPageUI();}
 /* section 134 : barre du bas masquée 2 s après la dernière interaction */
 function ccFootShow(){const f=$('.cc-foot');if(!f||!CC)return;f.classList.remove('hid');clearTimeout(CC.ft);CC.ft=setTimeout(()=>{if(!CC||ccListOpen()||f.matches(':hover'))return ccFootShow();f.classList.add('hid');ccvStop();},3000);}
@@ -3311,8 +3311,12 @@ function ccMove(dir){if(!CC)return;const b=$('#cc-body'),ps=ccPages();const maxT
   else{if(pos>Math.min(pTop,maxT)+8)return go(p);if(k>0)return go(ps[k-1]);if(pos>8)return to(0);return prev();}}
 /* section 163 : de l'Atelier au Concert (partition ouverte, page de la sélection) et du Concert à l'Atelier (morceau et page affichés) */
 /* section 174 : commandes vocales du Concert, hors ligne (Vosk, modèle français léger) — application sur tablette Android seulement */
-const CCV_OK=/Android/i.test(navigator.userAgent)&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.host);
+/* section 175 : Chrome sur tablette se présente souvent comme un ordinateur Linux : tablette = Android annoncé, ou Linux avec écran tactile */
+const CCV_OK=(/Android/i.test(navigator.userAgent)||(navigator.userAgentData&&/Android/i.test(navigator.userAgentData.platform||''))||(/Linux/i.test(navigator.userAgent)&&!/CrOS/i.test(navigator.userAgent)&&navigator.maxTouchPoints>0))&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.host);
 const CCV_W=['liste','clic','métronome','déroulant','séquence','page','compact','complet','jour','nuit','atelier','quitter'];
+/* section 178 : numéros 1 à 39 (liste ouverte) */
+const CCV_N=(()=>{const u=['un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'];const o={};u.forEach((w,i)=>o[w]=i+1);
+  [['vingt',20],['trente',30]].forEach(([d,v])=>{o[d]=v;o[d+' et un']=v+1;['deux','trois','quatre','cinq','six','sept','huit','neuf'].forEach((w,i)=>o[d+'-'+w]=v+2+i);});return o;})();
 const CCV={model:null,loading:null,rec:null,ctx:null,stream:null,src:null,node:null,on:false,denied:false};
 function ccSay(t){let d=document.getElementById('cc-say');if(!d){d=document.createElement('div');d.id='cc-say';$('#concert').appendChild(d);}d.textContent=t;d.classList.add('show');clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove('show'),1400);}
 function ccvUI(){const b=$('#cc-mic');if(!b)return;b.hidden=!CCV_OK;b.classList.toggle('on',!!(CC&&CC.mic));b.classList.toggle('rec',CCV.on);b.title=CC&&CC.mic?'Commandes vocales activées (clic pour désactiver)':'Commandes vocales : dire le nom d’un bouton';}
@@ -3325,17 +3329,20 @@ async function ccvStart(){if(!CCV_OK||!CC||!CC.mic||CCV.on||CCV.busy||CCV.denied
   try{if(!CCV.ctx)CCV.ctx=new AudioContext();CCV.ctx.resume();const m=await ccvLoad();if(!CC||!CC.mic||$('.cc-foot').classList.contains('hid'))return;
     CCV.stream=await navigator.mediaDevices.getUserMedia({video:false,audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}});
     if(!CC||!CC.mic){CCV.stream.getTracks().forEach(t=>t.stop());CCV.stream=null;return;}
-    if(!CCV.rec){CCV.rec=new m.KaldiRecognizer(CCV.ctx.sampleRate,JSON.stringify([...CCV_W,'[unk]']));
+    if(!CCV.rec){CCV.rec=new m.KaldiRecognizer(CCV.ctx.sampleRate,JSON.stringify([...CCV_W,...Object.keys(CCV_N),'[unk]']));CCV.rec.on('partialresult',e=>{if(CCV.lt&&e.result&&e.result.partial)ccvListTimer();});
       /* mot seul : le résultat ne contient que le mot de commande (prononcé entre deux silences) */
-      CCV.rec.on('result',e=>{const t=((e.result&&e.result.text)||'').trim();if(CCV.on&&t&&!/\s/.test(t)&&CCV_W.includes(t))ccvCmd(t);});}
+      CCV.rec.on('result',e=>{const t=((e.result&&e.result.text)||'').trim();if(!CCV.on||!t)return;if(CCV_W.includes(t))ccvCmd(t);else if(CCV_N[t]&&ccListOpen())ccvNum(CCV_N[t]);});}
     CCV.src=CCV.ctx.createMediaStreamSource(CCV.stream);CCV.node=CCV.ctx.createScriptProcessor(4096,1,1);CCV.node.onaudioprocess=e=>{try{CCV.rec.acceptWaveform(e.inputBuffer);}catch(x){}};
     CCV.src.connect(CCV.node);CCV.node.connect(CCV.ctx.destination);CCV.on=true;}
   catch(e){if(e&&(e.name==='NotAllowedError'||e.name==='SecurityError')){CCV.denied=true;if(CC)CC.mic=false;ccSay('Micro non autorisé');}else ccSay('Voix indisponible : '+((e&&e.message)||e));}
   finally{CCV.busy=false;ccvUI();}}
 function ccvStop(){CCV.on=false;try{if(CCV.node)CCV.node.disconnect();if(CCV.src)CCV.src.disconnect();}catch(e){}try{if(CCV.stream)CCV.stream.getTracks().forEach(t=>t.stop());}catch(e){}CCV.stream=null;CCV.node=null;CCV.src=null;try{if(CCV.ctx)CCV.ctx.suspend();}catch(e){}ccvUI();}
-function ccvCmd(w){if(!CC)return;const night=document.documentElement.hasAttribute('data-night');const L={liste:'Liste',clic:'Clic',métronome:'Métronome',déroulant:'Déroulant',séquence:'Séquentiel',page:'Séquentiel',compact:'Compact',complet:'Complet',jour:'Jour',nuit:'Nuit',atelier:'Atelier',quitter:'Quitter'};
+function ccvListTimer(){clearTimeout(CCV.lt);CCV.lt=setTimeout(()=>{CCV.lt=null;if(ccListOpen()){ccListClose();ccFootShow();}},3000);}
+function ccvNum(n){if(!CC)return;clearTimeout(CCV.lt);CCV.lt=null;const idx=CC.steps.map((z,i)=>z.t==='sep'?-1:i).filter(i=>i>=0);
+  if(n>idx.length){ccSay(`Morceau ${n} : la setlist en compte ${idx.length}`);ccvListTimer();return;}ccListClose();ccSay('✓ Morceau '+n);CC.k=idx[n-1];ccShow();ccFootShow();}
+function ccvCmd(w){if(!CC)return;const night=document.documentElement.hasAttribute('data-night');const L={liste:'Liste',clic:'Clic',métronome:'Métronome',déroulant:'Déroulant',séquence:'Page',page:'Page',compact:'Compact',complet:'Complet',jour:'Jour',nuit:'Nuit',atelier:'Atelier',quitter:'Quitter'};
   ccSay('✓ '+L[w]);ccFootShow();const c=id=>{const b=document.getElementById(id);if(b)b.click();};
-  if(w==='liste')c('cc-list');else if(w==='clic')c('cc-clic');else if(w==='métronome')c('cc-metro');
+  if(w==='liste'){if(!ccListOpen()){c('cc-list');if(ccListOpen())ccvListTimer();}}else if(w==='clic')c('cc-clic');else if(w==='métronome')c('cc-metro');
   else if(w==='déroulant'){if(CC.seq)c('cc-seq');}else if(w==='séquence'||w==='page'){if(!CC.seq)c('cc-seq');}
   else if(w==='compact'){if(CC.full)c('cc-full');}else if(w==='complet'){if(!CC.full)c('cc-full');}
   else if(w==='jour'){if(night)ccToggleDN();}else if(w==='nuit'){if(!night)ccToggleDN();}
