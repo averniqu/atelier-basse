@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 134 -->
+<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 135 -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atelier basse"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#17202C">
 </head><body>
 <title>Atelier de lignes de basse</title>
@@ -1296,10 +1296,10 @@ function generate(){const R3=M.rv>=3;
       if(!sec.mes.length)G.lines.push({label:b.label,first:true,lastOfSec:true,tempo:b.tempo?+b.tempo:null,swMark,bi,mi0:0,cap:PL,forced:false,mes:[],rappels:[],empty:true});}
     else{const ref=normLabel(b.ref);if(!ref)G.alerts.push({bi,msg:'Rappel sans section'});else if(!labels.has(ref))G.alerts.push({bi,msg:`Rappel « ${ref} » : aucune section de ce nom plus haut (non joué à l’écoute)`});
       const r={texte:ref||'?',fois:+b.fois||1,bi};const last=G.lines[G.lines.length-1];
-      if(last&&!b.nl&&(b.inl&&(last.mes.length||last.rappels.length)||last.mes.length+last.rappels.length<(last.cap||PL)))last.rappels.push(r);else G.lines.push({label:'',first:false,bi,mes:[],rappels:[r]});}});
+      if(last&&!b.nl&&(b.inl&&(last.mes.length||last.rappels.length)||last.mes.length+last.rappels.length<(last.cap||PL)))last.rappels.push(r);else G.lines.push({label:'',first:false,bi,mi0:-1,mes:[],rappels:[r]});}});
   /* grands crochets ×N sur des groupes de lignes */
-  G.cros=[];{let a=null;G.lines.forEach((l,li)=>{const m0=l.mes[0]&&l.mes[0].m;if(m0&&m0.cd&&a==null)a=li;
-    if(a!=null&&m0&&+m0.cf){const g={a,b:li,fois:+m0.cf,X:0};G.cros.push(g);for(let k=a;k<=li;k++)G.lines[k].cro={first:k===a,last:k===li,fois:g.fois,g};a=null;}});}
+  G.cros=[];{let a=null;G.lines.forEach((l,li)=>{const A=lineAnc(l);const cd=A.some(o=>o&&o.cd),cf=+((A.find(o=>o&&+o.cf)||{}).cf||0);if(cd&&a==null)a=li;
+    if(a!=null&&cf){const m0={cf};const g={a,b:li,fois:+m0.cf,X:0};G.cros.push(g);for(let k=a;k<=li;k++)G.lines[k].cro={first:k===a,last:k===li,fois:g.fois,g};a=null;}});}
   /* fins alternées : le crochet se ferme à droite si une autre fin suit */
   {const seq=[];G.secs.forEach(sc=>sc.mes.forEach(mo=>seq.push(mo)));seq.forEach((mo,k)=>{const nx=seq[k+1];mo.voNext=nx&&nx.m.vo?nx.m.vo:null;});}
   const lastL=G.lines[G.lines.length-1];if(lastL&&!lastL.rappels.length&&lastL.mes.length){const mo=lastL.mes[lastL.mes.length-1];if(mo.close==='simple'||(mo.close==='double'&&mo.m.bc!=='double'))mo.close='fin';}
@@ -1387,20 +1387,22 @@ function repRow(cur,label){return`<div class="lrow">${label} ${[2,3,4,5,6,8].map
 function wireRep(d,fn){d.addEventListener('click',e=>{const t=e.target.closest('button[data-n]');if(!t)return;e.stopPropagation();closeLineMenu();fn(+t.dataset.n);});
   const ln=d.querySelector('.lnum');if(ln){const go=()=>{const k=Math.round(+ln.value);if(k>=2&&k<=99){closeLineMenu();fn(k);}};ln.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}});ln.addEventListener('change',go);}}
 /* clic droit sur des lignes sélectionnées : répéter ces lignes */
+/* 200 : ancres d'un grand crochet sur une ligne : [premier élément (rappel ou mesure), autre] */
+function lineAnc(l){if(!l)return[null,null];const r=l.rappels[0],mo=l.mes[0];const rb=r?M.blocs[r.bi]:null,mm=mo?(mo.m||M.blocs[mo.bi].mesures[mo.mi]):null;return rb&&(!mo||r.bi<mo.bi)?[rb,mm]:[mm,rb];}
 function linesMenu(ev){closeLineMenu();closeAccMenu();const r=linesRange();if(!r)return;const L=lastG.lines;
-  const m0=k=>{const l=L[k];return l&&l.mes.length?M.blocs[l.mes[0].bi].mesures[l.mes[0].mi]:null;};
-  let lo=r.lo,hi=r.hi;while(lo<hi&&!m0(lo))lo++;while(hi>lo&&!m0(hi))hi--;if(!m0(lo))return toast('Ces lignes ne contiennent que des rappels');
+  const m0=k=>{const l=L[k];return l&&l.mes.length?M.blocs[l.mes[0].bi].mesures[l.mes[0].mi]:null;};const an=k=>lineAnc(L[k])[0];
+  let lo=r.lo,hi=r.hi;while(lo<hi&&!an(lo))lo++;while(hi>lo&&!an(hi))hi--;if(!an(lo))return;
   const ex=(lastG.cros||[]).find(g=>g.a===lo&&g.b===hi);
   const d=document.createElement('div');d.id='lmenu';d.className='lmenu';d.setAttribute('role','menu');
-  const one=lo===hi,L0=L[lo],rest0=one?M.blocs[L0.bi].mesures.length-L0.mi0:0,m00=m0(lo);
-  const rpOk=L.slice(lo,hi+1).every(l=>l.bi===L[lo].bi);const realOf=l=>l.mes.filter(mo=>!mo.tz);const rpA=rpOk?realOf(L[lo])[0]:null,rpZm=rpOk?realOf(L[hi]).slice(-1)[0]:null;
+  const one=lo===hi,L0=L[lo],rest0=one&&L0.mes.length?M.blocs[L0.bi].mesures.length-L0.mi0:0,m00=m0(lo);
+  const rpOk=L.slice(lo,hi+1).every(l=>l.bi===L[lo].bi)&&L[lo].mes.some(mo=>!mo.tz)&&L[hi].mes.some(mo=>!mo.tz);const realOf=l=>l.mes.filter(mo=>!mo.tz);const rpA=rpOk?realOf(L[lo])[0]:null,rpZm=rpOk?realOf(L[hi]).slice(-1)[0]:null;
   const rpA_=rpA&&rpA.m,rpZ=rpZm&&rpZm.m;const rpEx=!!(rpA_&&rpZ&&rpA_.bo==='repO'&&rpZ.bc==='repC');
-  d.innerHTML=(one?`<div class="lrow">Mesures sur la ligne ${[1,2,3,4,5,6,7,8,9,10].map(k=>`<button data-set="${k}" class="${+m00.lc===k?'on':''}" ${k>rest0?'disabled':''}>${k}</button>`).join('')}${m00.lc?'<button data-set="0">défaut</button>':''}</div><hr>`:'')+repRow(ex?ex.fois:0,`Répéter ${hi>lo?`ces ${hi-lo+1} lignes`:'cette ligne'} (crochet)`)+(ex?'<button data-x="del">Ne plus répéter ces lignes</button>':'')+'<hr>'+(rpOk?`<div class="rprow">${repRow(rpEx?(+rpZ.bf||2):0,rpEx?'Reprise (barres de reprise)':'Créer une reprise')}</div>${rpEx?'<button data-x="delrp">Supprimer la reprise</button>':''}`:'<div class="lrow" style="color:var(--muted)">Créer une reprise : impossible sur plusieurs sections</div>');
+  d.innerHTML=(one&&m00?`<div class="lrow">Mesures sur la ligne ${[1,2,3,4,5,6,7,8,9,10].map(k=>`<button data-set="${k}" class="${+m00.lc===k?'on':''}" ${k>rest0?'disabled':''}>${k}</button>`).join('')}${m00.lc?'<button data-set="0">défaut</button>':''}</div><hr>`:'')+repRow(ex?ex.fois:0,`Répéter ${hi>lo?`ces ${hi-lo+1} lignes`:'cette ligne'} (crochet)`)+(ex?'<button data-x="del">Ne plus répéter ces lignes</button>':'')+'<hr>'+(rpOk?`<div class="rprow">${repRow(rpEx?(+rpZ.bf||2):0,rpEx?'Reprise (barres de reprise)':'Créer une reprise')}</div>${rpEx?'<button data-x="delrp">Supprimer la reprise</button>':''}`:'<div class="lrow" style="color:var(--muted)">Créer une reprise : seulement sur les mesures d’une même section</div>');
   document.body.appendChild(d);placeMenu(d,ev);
-  const clear=()=>{(lastG.cros||[]).forEach(g=>{if(g.b<lo||g.a>hi)return;const a=m0(g.a),b=m0(g.b);if(a)a.cd=false;if(b)b.cf=0;});};
+  const clear=()=>{(lastG.cros||[]).forEach(g=>{if(g.b<lo||g.a>hi)return;lineAnc(L[g.a]).forEach(o=>{if(o&&o.cd)o.cd=false;});lineAnc(L[g.b]).forEach(o=>{if(o&&+o.cf)o.cf=0;});});};
   const rr=d.querySelector('.rprow');if(rr){rr.addEventListener('click',e=>{const t=e.target.closest('button[data-n]');if(!t)return;e.stopPropagation();closeLineMenu();const n=+t.dataset.n;mutate(()=>{rpA_.bo='repO';rpZ.bc='repC';rpZ.bf=n;sel=null;},`Reprise ×${n}`);},true);
     const ln=rr.querySelector('.lnum');if(ln){const go=()=>{const n=Math.round(+ln.value);if(n>=2&&n<=99){closeLineMenu();mutate(()=>{rpA_.bo='repO';rpZ.bc='repC';rpZ.bf=n;sel=null;},`Reprise ×${n}`);}};ln.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();go();}},true);ln.addEventListener('change',e=>{e.stopImmediatePropagation();go();},true);}}
-  wireRep(d,n=>{mutate(()=>{clear();m0(lo).cd=true;m0(hi).cf=n;sel=null;},`Lignes répétées ×${n}`);});
+  wireRep(d,n=>{mutate(()=>{clear();an(lo).cd=true;an(hi).cf=n;sel=null;},`Lignes répétées ×${n}`);});
   d.addEventListener('click',e=>{const st=e.target.closest('[data-set]');if(st&&!st.disabled){const k=+st.dataset.set;closeLineMenu();return mutate(()=>{m00.lc=k||null;},k?`${k} mesure${k>1?'s':''} sur cette ligne`:'Nombre de mesures par défaut');}
     const t=e.target.closest('[data-x]');if(!t)return;closeLineMenu();if(t.dataset.x==='delrp')return mutate(()=>{rpA_.bo='';rpZ.bc='';rpZ.bf=null;sel=null;},'Reprise supprimée');mutate(()=>{clear();sel=null;},'Répétition retirée');});
   const f=d.querySelector('button');if(f)f.focus({preventScroll:true});}
@@ -1558,7 +1560,7 @@ function lineSVG(G,line,li,o){o=o||{mode:'notes'};const mode=o.mode,exp=!!o.exp,
     P.push(`<path class="cro" d="M${c.first?xc-6:xc},${ya}${c.first?` H${xc}`:''} V${yb}${c.last?` H${xc-6}`:''}"/>`);if(c.first&&c.fois>1)P.push(`<text class="fois${edit?' fx':''}" data-fx="cro" data-fl="${li}" x="${xc+6}" y="${top+8}">×${c.fois}</text>`);}
 
   x+=RM-8;
-  if(edit&&(mode==='structure'||mode==='notes')&&line.mes.length){P.push(`<rect class="lstart" data-bi="${line.bi}" data-mi="${line.mi0}" x="${G.labelW+2}" y="${top-8}" width="${left-G.labelW-2}" height="${bot-top+16}" rx="4"><title>Mesures sur cette ligne</title></rect>`);
+  if(edit&&(mode==='structure'||mode==='notes')&&(line.mes.length||line.rappels.length)){P.push(`<rect class="lstart" data-bi="${line.bi}" data-mi="${line.mi0}" x="${G.labelW+2}" y="${top-8}" width="${left-G.labelW-2}" height="${bot-top+16}" rx="4"><title>Mesures sur cette ligne</title></rect>`);
     if(line.forced)P.push(`<text class="lforced" x="${left-3}" y="${top-8}" text-anchor="end">${line.mes.filter(mo=>!mo.tz).length}</text>`);}
   if(addBtn)P.push(`<g class="addm" data-bi="${line.bi}"><title>Ajouter une mesure</title><circle cx="${x+16}" cy="${cy}" r="10"/><path d="M${x+11},${cy} h10 M${x+16},${cy-5} v10"/></g>`);
   if(lcb){const lx=x+4,s=sel&&sel.t==='line'&&sel.bi===line.bi&&sel.mi===line.mi0;
@@ -3587,7 +3589,13 @@ $('#cc-body').addEventListener('scroll',()=>ccPageUI(),{passive:true});
 let CCZ=1;try{CCZ=Math.min(2,Math.max(0.5,+localStorage.getItem('atelier-cczoom')||1));}catch(e){}
 function ccZoom(z,keep){const b=$('#cc-body');const r=b.scrollHeight?b.scrollTop/b.scrollHeight:0;CCZ=Math.min(2,Math.max(0.5,z));if(ccSeq())ccLayout();else{b.style.setProperty('--ccz',CCZ);b.scrollTop=r*b.scrollHeight;}if(!keep){try{localStorage.setItem('atelier-cczoom',CCZ);}catch(e){}}ccPageUI();}
 $('#cc-body').style.setProperty('--ccz',CCZ);pinchZoom($('#cc-body'),()=>CCZ,z=>ccZoom(z,true),()=>ccZoom(CCZ));
-$('#cc-body').addEventListener('click',e=>{const r=$('#cc-body').getBoundingClientRect();const f=$('.cc-foot');const hid=f.classList.contains('hid');ccFootShow();if(hid&&e.clientY>innerHeight-Math.max(70,f.offsetHeight+20)){ccvStart();return;}ccMove(e.clientX>r.left+r.width/3?1:-1);});
+$('#cc-body').addEventListener('click',e=>{const r=$('#cc-body').getBoundingClientRect();const f=$('.cc-foot');const hid=f.classList.contains('hid');if(hid&&e.clientY>innerHeight-Math.max(70,f.offsetHeight+20)){ccFootShow();ccvStart();return;}
+  if(CC&&CC.play&&Player.playing){const ln=e.target.closest('.cc-line');if(ln){let hit=null;ln.querySelectorAll('.mhit-a').forEach(q=>{const R=q.getBoundingClientRect();if(e.clientX>=R.left&&e.clientX<=R.right)hit=q;});
+    if(hit&&Player.marks.some(k=>k.bi==hit.dataset.bi&&k.mi==hit.dataset.mi)){CC.pm=null;jumpPlay(+hit.dataset.bi,+hit.dataset.mi);return;}}}
+  ccFootShow();ccMove(e.clientX>r.left+r.width/3?1:-1);});
+/* 201 : pendant l'écoute, tourner la page fait sauter la lecture au début de la nouvelle page */
+{const _mv=ccMove;ccMove=function(dir){if(!CC||!CC.play)return _mv(dir);const k0=CC.k,p0=ccSeq()?CC.pg:ccCurPage(ccPos());_mv(dir);if(!CC||!CC.play||CC.k!==k0)return;
+  const p1=ccSeq()?CC.pg:ccCurPage(ccPos());if(p1===p0)return;const pg=ccPages()[p1];const q=pg&&pg.querySelector('.mhit-a');if(q&&Player.marks.some(k=>k.bi==q.dataset.bi&&k.mi==q.dataset.mi)){CC.pm=null;jumpPlay(+q.dataset.bi,+q.dataset.mi);}};}
 $('#concert').addEventListener('pointermove',e=>{if(CC&&e.pointerType==='mouse')ccFootShow();});$('.cc-foot').addEventListener('click',e=>{if(CC&&e.isTrusted&&performance.now()-(CC.footAt||0)<400){e.stopImmediatePropagation();e.preventDefault();}},true);$('.cc-foot').addEventListener('pointerdown',e=>{ccFootShow();if(!e.target.closest('#cc-mic'))ccvStart();});
 $('#cc-exit').addEventListener('click',e=>{e.stopPropagation();ccToRep();});
 $('#cc-edit').addEventListener('click',e=>{e.stopPropagation();ccToAtelier();});$('#cc-tune').addEventListener('click',e=>{e.stopPropagation();TUN.open?tunClose():tunOpen();});$('#cc-mic').addEventListener('click',e=>{e.stopPropagation();if(!CC)return;if(CCV.denied){CCV.denied=false;}CC.mic=!CC.mic;ccSay(CC.mic?'Commandes vocales activées':'Commandes vocales désactivées');if(CC.mic)ccvStart();else ccvStop();ccvUI();});$('#b-cc').addEventListener('click',()=>atToConcert());
