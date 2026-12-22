@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 139 -->
+<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 140 -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atelier basse"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#17202C">
 </head><body>
 <title>Atelier de lignes de basse</title>
@@ -3385,10 +3385,10 @@ function structParts(G){G=G||lastG;if(!G)return[];const B=M.blocs,parts=[];const
     const rep=isRap||(!!b.label&&B.slice(0,bi).some(x=>x.t==='section'&&x.label===b.label));
     let sec1=played.length?mesSec(played,cur):0;const base=isRap?sec1*(+b.fois||1):sec1*(g?1:(+b.fois||1));
     const name=isRap?(normLabel(b.ref)||'?'):(b.label||'(sans nom)');
-    const p={id:b.id,bi,name,n,fois:F,vo,tempo:tempoCh,txt:txt.join(' · '),rap:isRap,dur:base*(cro&&cro.fois>1?cro.fois:1),cro:cro&&cro.fois>1?cro:null,grp:inGrp&&bi>inGrp.from&&bi<=inGrp.end?inGrp.from:null,grpHead:g?{fois:g.fois}:null};
+    const cF=cro&&cro.fois>1?cro.fois:1;const p={id:b.id,bi,name,n,np:played.length*(isRap?(+b.fois||1):(g?1:(+b.fois||1)))*cF,fois:F,vo,tempo:tempoCh,txt:txt.join(' · '),rap:isRap,dur:base*cF,cro:cro&&cro.fois>1?cro:null,grp:inGrp&&bi>inGrp.from&&bi<=inGrp.end?inGrp.from:null,grpHead:g?{fois:g.fois}:null};
     if(!isRap&&!n&&!b.label&&!txt.length)return;parts.push(p);if(inGrp&&bi>inGrp.from)inGrp.names.push(name);if(inGrp&&bi===inGrp.end)inGrp=null;});
   /* répétition d'un groupe (section ×N et ses rappels) : chaque partie du groupe jouée N fois */
-  parts.forEach(p=>{if(p.grpHead){const mem=parts.filter(q=>q.grp===p.bi);p.grpNames=mem.map(q=>q.name);[p,...mem].forEach(q=>{q.dur*=p.grpHead.fois;});}});
+  parts.forEach(p=>{if(p.grpHead){const mem=parts.filter(q=>q.grp===p.bi);p.grpNames=mem.map(q=>q.name);[p,...mem].forEach(q=>{q.dur*=p.grpHead.fois;q.np*=p.grpHead.fois;});}});
   return parts;}
 function stFmtDur(s){s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function stData(){if(!M.struct||typeof M.struct!=='object')M.struct={note:'',parts:{}};if(!M.struct.parts)M.struct.parts={};return M.struct;}
@@ -3404,10 +3404,11 @@ function structText(){const parts=structParts(),S=stData();const nameOf=p=>{cons
   const txtOf=p=>{const o=S.parts[p.id];return o&&o.txt!=null?o.txt:p.txt;};
   const W=Math.max(10,...parts.map(p=>nameOf(p).length))+3;const L=[];
   L.push(`${(M.titre||'Sans titre').toUpperCase()}${M.sous_titre?' — '+M.sous_titre:''} · ♩ = ${+M.tempo||100}`);if(S.note&&S.note.trim())L.push(S.note.trim());L.push('');
-  parts.forEach(p=>{const nm=nameOf(p);const mes=`${p.n} mes.`;const x=[];
-    if(p.fois>1)x.push('×'+p.fois);if(p.grpHead)x.push(`×${p.grpHead.fois} avec ${p.grpNames.join(', ')}`);if(p.cro)x.push(`lignes ×${p.cro.fois}`);if(p.vo)x.push('fins '+p.vo.replace(/,/g,' / '));
+  /* 215 : minutage cumulé (début de chaque partie) et mesures réellement jouées */
+  let T=0;parts.forEach(p=>{const nm=nameOf(p);const mes=`${p.np} mes.`;
     const extra=[];if(p.rap)extra.push('(rappel)');if(p.tempo)extra.push('♩ = '+p.tempo);const t=txtOf(p);if(t&&t.trim())extra.push('« '+t.trim()+' »');
-    L.push(`${stFmtDur(p.dur).padStart(5)}  ${nm} ${'.'.repeat(Math.max(2,W-nm.length))} ${mes.padStart(8)}${x.length?' '+x.join(' · '):''}${extra.length?'   '+extra.join(' · '):''}`);});
+    L.push(`${stFmtDur(T).padStart(5)}  ${nm} ${'.'.repeat(Math.max(2,W-nm.length))} ${mes.padStart(9)}${extra.length?'   '+extra.join(' · '):''}`);T+=p.dur;});
+  L.push(`${stFmtDur(T).padStart(5)}  Fin`);
   return L.join('\n');}
 function structDialog(){closeLineMenu&&closeLineMenu();const o0=document.getElementById('st-dlg');if(o0)o0.remove();const o=document.createElement('div');o.id='st-dlg';document.body.appendChild(o);let view='prep';
   const draw=()=>{const parts=structParts(),S=stData(),iss=structIssues();
@@ -3415,11 +3416,11 @@ function structDialog(){closeLineMenu&&closeLineMenu();const o0=document.getElem
       <p class="st-hint">Noms et textes modifiables : ils ne changent pas la partition. Laissez vide pour garder la valeur de la partition.</p>
       <label class="st-note">Note générale<input id="st-note" value="${esc(S.note||'')}" placeholder="Ex. : démarrage au clic, 2 mesures"></label>
       ${iss.filter(i=>i.kind==='del').map(i=>`<div class="st-warn">⚠ ${esc(i.msg)} <button class="btn small" data-keep="${i.id}">Garder</button><button class="btn small" data-drop="${i.id}">Retirer l’ajout</button></div>`).join('')}
-      <div class="st-rows">${parts.map(p=>{const o=S.parts[p.id]||{};const w=iss.find(i=>i.id===p.id);return`<div class="st-row${w?' warn':''}" data-id="${p.id}"><span class="st-d">${stFmtDur(p.dur)}</span>
+      <div class="st-rows">${(()=>{let T=0;return parts.map(p=>{const t0=T;T+=p.dur;const o=S.parts[p.id]||{};const w=iss.find(i=>i.id===p.id);return`<div class="st-row${w?' warn':''}" data-id="${p.id}"><span class="st-d">${stFmtDur(t0)}</span>
         <input class="st-n" data-f="name" value="${esc(o.name??'')}" placeholder="${esc(p.name)}" aria-label="Nom de la partie">
-        <span class="st-m">${p.n} mes.${p.fois>1?' ×'+p.fois:''}${p.grpHead?' ×'+p.grpHead.fois+' (avec rappels)':''}${p.cro?' lignes ×'+p.cro.fois:''}${p.rap?' · rappel':''}</span>
+        <span class="st-m">${p.np} mes. jouées${p.rap?' · rappel':''}</span>
         <input class="st-t" data-f="txt" value="${esc(o.txt??'')}" placeholder="${esc(p.txt||'Texte libre')}" aria-label="Texte de la partie">
-        ${w?`<span class="st-w">⚠ ${esc(w.msg.replace(/^Structure : /,''))} <button class="btn small" data-keep="${p.id}">Garder</button><button class="btn small" data-drop="${p.id}">Retirer l’ajout</button></span>`:''}</div>`;}).join('')}</div>
+        ${w?`<span class="st-w">⚠ ${esc(w.msg.replace(/^Structure : /,''))} <button class="btn small" data-keep="${p.id}">Garder</button><button class="btn small" data-drop="${p.id}">Retirer l’ajout</button></span>`:''}</div>`;}).join('')+`<div class="st-row"><span class="st-d">${stFmtDur(T)}</span><span>Fin</span></div>`;})()}</div>
       <div class="tp-act"><button class="btn primary" data-x="prev">Aperçu</button><button class="btn" data-x="close">Fermer</button></div></div>`;}
     else{const t=structText();o.innerHTML=`<div class="st-box" role="dialog" aria-label="Structure du morceau"><div class="tp-h"><b>Structure du morceau</b><button class="btn small" data-x="close" aria-label="Fermer">✕</button></div>
       <pre class="st-pre"></pre><div class="tp-act"><button class="btn" data-x="back">← Modifier</button><button class="btn primary" data-x="copy">Copier</button>${navigator.share?'<button class="btn" data-x="share">Partager</button>':''}<button class="btn" data-x="save">Enregistrer (.txt)</button></div></div>`;o.querySelector('.st-pre').textContent=t;}};
