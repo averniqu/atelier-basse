@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 141 -->
+<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 142 -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atelier basse"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#17202C">
 </head><body>
 <title>Atelier de lignes de basse</title>
@@ -330,7 +330,7 @@ ol.setl li.sel{border-color:var(--accent);background:var(--accent-soft)}ol.setl 
     <details class="gs-adv"><summary class="legend">Réglage avancé</summary><label class="legend">ID client Google <input id="gs-cid" size="70" spellcheck="false"></label></details></section>
   <section class="card fold" id="inv-card"><div class="sbar"><h2 class="cap foldt" tabindex="0" role="button" aria-expanded="true"><span class="chev">▾</span> Inventaire</h2><span class="legend" id="inv-n"></span><span class="sp"></span><button class="ibtn sm" id="gs-gear" hidden title="Google Drive : connexion et réglages" aria-label="Google Drive : connexion et réglages" aria-expanded="false">⚙</button>
       <button class="btn" id="inv-imp" title="Partitions de l’Atelier (.atelier.json), setlists (.setlist.json) ou partitions du Lecteur / de la Bibliothèque (.json) — plusieurs fichiers à la fois">Importer…</button><input type="file" id="f-inv" accept=".json,application/json" multiple hidden>
-      <button class="btn" id="rep-save">Sauvegarder tout le répertoire</button><button class="btn" id="rep-load">Restaurer…</button><input type="file" id="f-rep" accept=".json,application/json" hidden></div>
+      <button class="btn" id="rep-save">Sauvegarder tout le répertoire</button><button class="btn" id="rep-load">Restaurer…</button><input type="file" id="f-rep" accept=".json,application/json" multiple hidden></div>
     <div class="invf"><span class="qwrap"><input id="inv-q" placeholder="Rechercher : mots du titre ou de l’interprète" autocomplete="off"><button type="button" class="qbtn" id="inv-qx" title="Effacer la recherche" aria-label="Effacer la recherche" hidden>✕</button><button type="button" class="qbtn" id="inv-mic" title="Dicter la recherche" aria-label="Dicter la recherche" hidden>🎤</button></span><select id="inv-c"><option value="">4 et 5 cordes</option><option value="4">4 cordes</option><option value="5">5 cordes</option></select><select id="inv-a"><option value="">Tous les accordages</option><option value="standard">Standard</option><option value="demi">½ ton plus bas</option><option value="ton">1 ton plus bas</option></select></div>
     <div class="invwrap"><table class="inv"><thead id="inv-head"><tr><th data-k="titre">Titre</th><th data-k="inter">Interprète</th><th data-k="cordes">Basse</th><th data-k="acc">Accordage</th><th></th></tr></thead><tbody id="inv-body"></tbody></table></div></section>
   <section class="card fold" id="set-card"><div class="sbar"><h2 class="cap foldt" tabindex="0" role="button" aria-expanded="true"><span class="chev">▾</span> Setlist</h2><select id="set-sel"></select><input id="set-name" hidden><button class="btn" id="set-st" title="Structures de tous les morceaux, à partager (WhatsApp…)">Structures</button><span class="sp"></span>
@@ -3322,10 +3322,18 @@ $('#f-inv').addEventListener('change',async e=>{const fs=[...(e.target.files||[]
     const o=isLecteur(raw)?fromLecteur(raw):migrate(raw);if(!o||!o.blocs)continue;delete o.atelier;if(o.rv==null)o.rv=3;if(!o.id||REP.parts[o.id])o.id=uid();REP.parts[o.id]={id:o.id,M:o,upd:Date.now()};n++;}catch(err){}}
   repStore();renderRep();toast(`${n} partition${n>1?'s':''} importée${n>1?'s':''}${n<fs.length?` (${fs.length-n} fichier(s) ignoré(s))`:''}`);});
 $('#rep-save').addEventListener('click',()=>{const d=new Date();(async()=>{const scans={};for(const id of Object.keys(REP.parts)){if(REP.parts[id].M.scan){const x=await idbGet('scan:'+id);if(x)scans[id]=x;}}saveFile(`Répertoire atelier ${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`,JSON.stringify({repertoire:1,...REP,scans}));})();});
-$('#rep-load').addEventListener('click',async()=>{const fs=await pickFiles({desc:'Sauvegarde du répertoire',accept:{'application/json':['.json']}});if(fs){if(fs.length)feedInput($('#f-rep'),fs);return;}$('#f-rep').click();});
-$('#f-rep').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
-  try{const o=JSON.parse(await f.text());if(!o.parts)throw 0;delete o.scans_;let n=0;Object.values(o.parts).forEach(p=>{REP.parts[p.id]=p;n++;});for(const [id,x] of Object.entries(o.scans||{})){await idbSet('scan:'+id,x);delete scanCache[id];}(o.setlists||[]).forEach(s=>{if(!REP.setlists.some(x=>x.id===s.id))REP.setlists.push(s);});(o.myr||[]).forEach(r=>{if(!REP.myr.some(x=>x.id===r.id))REP.myr.push(r);});repStore();renderRep();toast(`Répertoire restauré : ${n} partitions`);}
-  catch(err){toast('Ce fichier n’est pas une sauvegarde du répertoire');}});
+$('#rep-load').addEventListener('click',async()=>{const fs=await pickFiles({multiple:true,desc:'Sauvegardes du répertoire',accept:{'application/json':['.json']}});if(fs){if(fs.length)feedInput($('#f-rep'),fs);return;}$('#f-rep').click();});
+/* 218 : restaurer plusieurs sauvegardes à la fois ; partition commune : la plus récemment modifiée est gardée */
+$('#f-rep').addEventListener('change',async e=>{const fs=[...(e.target.files||[])];e.target.value='';if(!fs.length)return;
+  const got={},scans={},sets=[],myr=[];let ok=0,bad=0;
+  for(const f of fs){try{const o=JSON.parse(await f.text());if(!o||!o.parts||typeof o.parts!=='object')throw 0;ok++;
+    Object.values(o.parts).forEach(p=>{if(!p||!p.id||!p.M)return;const g=got[p.id];if(!g||(p.upd||0)>(g.p.upd||0)){got[p.id]={p,sc:o.scans&&o.scans[p.id]};}});
+    (o.setlists||[]).forEach(x=>{if(x&&x.id&&!sets.some(y=>y.id===x.id))sets.push(x);});(o.myr||[]).forEach(r=>{if(r&&r.id&&!myr.some(y=>y.id===r.id))myr.push(r);});}catch(err){bad++;}}
+  if(!ok)return toast(fs.length>1?'Aucun de ces fichiers n’est une sauvegarde du répertoire':'Ce fichier n’est pas une sauvegarde du répertoire');
+  let nn=0,nu=0,ns=0;for(const [id,{p,sc}] of Object.entries(got)){const ex=REP.parts[id];if(ex&&JSON.stringify(ex.M)===JSON.stringify(p.M))continue;if(ex)nu++;else nn++;REP.parts[id]=p;if(sc){await idbSet('scan:'+id,sc);delete scanCache[id];}}
+  sets.forEach(x=>{if(!REP.setlists.some(y=>y.id===x.id)){REP.setlists.push(x);ns++;}});myr.forEach(r=>{if(!REP.myr.some(x=>x.id===r.id))REP.myr.push(r);});
+  repStore();renderRep();const np=nn+nu;
+  toast(`Répertoire restauré${ok>1?` (${ok} fichiers)`:''} : ${np} partition${np>1?'s':''} (${nn} nouvelle${nn>1?'s':''}, ${nu} mise${nu>1?'s':''} à jour), ${ns} setlist${ns>1?'s':''} ajoutée${ns>1?'s':''}${bad?` ; ${bad} fichier${bad>1?'s':''} ignoré${bad>1?'s':''} (pas une sauvegarde)`:''}`);});
 /* ----- setlists ----- */
 $('#set-exp').addEventListener('click',()=>{const s=curSet();if(!s)return toast('Aucune setlist');const parts={};(s.items||[]).forEach(x=>{if(x.id&&REP.parts[x.id])parts[x.id]=REP.parts[x.id];});
   saveFile(`${(s.name||'Setlist').replace(/[\/\\:*?"<>|]/g,'-')}.setlist.json`,JSON.stringify({atelierSetlist:1,setlist:s,parts}));});
