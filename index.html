@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 143 -->
+<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 144 -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atelier basse"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#17202C">
 </head><body>
 <title>Atelier de lignes de basse</title>
@@ -246,7 +246,7 @@ ol.setl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
 .ph-inter,.ph-bass{display:none}
 html[data-phone] .vtabs [data-v="atelier"]{display:none}html[data-phone] .brand h1{font-size:17px!important}html[data-phone] .brand{gap:6px}html[data-phone] .vtabs{margin-top:0}
 html[data-phone] #inv-imp,html[data-phone] #rep-save,html[data-phone] #rep-load,html[data-phone] #gs-gear,html[data-phone] #gs-card,html[data-phone] #inv-a,html[data-phone] #set-new,html[data-phone] #set-ren,html[data-phone] #set-dup,html[data-phone] #set-del,html[data-phone] #set-sep,html[data-phone] #set-print,html[data-phone] #set-exp,html[data-phone] .it-note,html[data-phone] .st-d,html[data-phone] .st-i{display:none!important}
-html[data-phone] [data-view="rep"]:not([hidden]){display:flex;flex-direction:column}html[data-phone] #set-card{order:-1}html[data-phone] .invf{flex-wrap:wrap}html[data-phone] .invf .qwrap{flex:1 1 100%}
+html[data-phone] [data-view="rep"]:not([hidden]){display:flex;flex-direction:column}html[data-phone] #set-card{order:-1}#gs-ph{display:none}html[data-phone] #gs-ph:not([hidden]){display:block;order:-2;width:100%;height:46px;font-size:16px;margin:0 0 10px}html[data-phone] .invf{flex-wrap:wrap}html[data-phone] .invf .qwrap{flex:1 1 100%}
 html[data-phone] .inv thead{display:none}html[data-phone] .inv,html[data-phone] .inv tbody{display:block;width:100%}html[data-phone] .inv tr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;padding:8px 2px;border-bottom:1px solid var(--rule)}html[data-phone] .inv td{border:0;padding:0}
 html[data-phone] .inv td:nth-child(2),html[data-phone] .inv td:nth-child(3),html[data-phone] .inv td:nth-child(4),html[data-phone] .inv .acts [data-act="open"],html[data-phone] .inv .acts [data-act="del"],html[data-phone] .inv .acts .danger{display:none}
 html[data-phone] .inv .lnk{font-weight:700;font-size:16px;text-align:left}html[data-phone] .ph-inter{display:block;font-size:13px;color:var(--muted)}html[data-phone] .ph-bass{display:inline-block;background:#f57c00;color:#111;font:700 12px var(--body);padding:1px 6px;border-radius:4px;margin-top:3px}
@@ -325,6 +325,7 @@ ol.setl li.sel{border-color:var(--accent);background:var(--accent-soft)}ol.setl 
 
 </div>
 <div data-view="rep" hidden>
+  <button class="btn primary" id="gs-ph" hidden>☁ Se connecter à Google Drive</button>
   <section class="card" id="gs-card" hidden><div class="sbar"><h2 class="cap">Google Drive</h2><span class="legend" id="gs-st"></span><span class="sp"></span><button class="btn primary" id="gs-conn">Se connecter à Google Drive</button><button class="btn" id="gs-now" hidden>Synchroniser maintenant</button><button class="btn" id="gs-off" hidden>Se déconnecter</button></div>
     <p class="legend">Le Répertoire (partitions et setlists) est synchronisé automatiquement entre tes appareils via le fichier « Atelier basse / bibliothèque.json » de ton Google Drive. L’Atelier ne voit que les fichiers qu’il a créés.</p>
     <details class="gs-adv"><summary class="legend">Réglage avancé</summary><label class="legend">ID client Google <input id="gs-cid" size="70" spellcheck="false"></label></details></section>
@@ -3435,10 +3436,21 @@ const stCut=(t,n)=>t.length>n?t.slice(0,n-1).trimEnd()+'…':t;
 function stLines(){const parts=structParts(),S=stData();const nameOf=p=>{const o=S.parts[p.id];return stNoNum(o&&o.name!=null&&o.name!==''?o.name:p.name);};
   const txtOf=p=>{const o=S.parts[p.id];const t=(o&&o.txt!=null?o.txt:p.txt)||'';return [p.tempo?'♩ = '+p.tempo:'',t.trim()].filter(Boolean).join(' · ');};
   const L=[`${(M.titre||'Sans titre').trim()}${M.sous_titre&&M.sous_titre.trim()?' – '+M.sous_titre.trim():''} · ♩ = ${+M.tempo||100}`];if(S.note&&S.note.trim())L.push(S.note.trim());L.push('');
-  let T=0;const R=parts.map(p=>{const fac=p.unit?p.np/p.unit:1;const mes=`${p.np} mes.`,det=fac>1&&Number.isInteger(fac)?`(${p.unit} ×${fac})`:'';
-    const r={t:stFmtDur(T),nm:nameOf(p),mes,det,ly:p.lyr?'« '+stCut(p.lyr,20)+' »':'',tx:stCut(txtOf(p),24)};T+=p.dur;return r;});
+  /* 222 : groupe de parties consécutives répétées ensemble (grand crochet sur plusieurs parties, sinon section ×N avec ses rappels) :
+     chaque partie écrite une fois (un passage), crochet à droite avec ×N ; le groupe le plus large l'emporte, les répétitions internes restent dans les mesures */
+  const cnt=k=>parts.filter(q=>q._gk===k).length;
+  parts.forEach(p=>{p._gk=null;p._gf=1;if(p.cro){p._gk='c'+p.cro.a;}});parts.forEach(p=>{if(p._gk&&cnt(p._gk)<2)p._gk=null;else if(p._gk)p._gf=p.cro.fois;});
+  parts.forEach(p=>{if(p._gk)return;const h=p.grpHead?p.bi:p.grp;if(h==null)return;const hp=parts.find(q=>q.bi===h);if(!hp||!hp.grpHead)return;p._gk='g'+h;p._gf=hp.grpHead.fois;});
+  parts.forEach(p=>{if(p._gk&&cnt(p._gk)<2){p._gk=null;p._gf=1;}});
+  let T=0;const R=[];parts.forEach((p,i)=>{const np=p.np/p._gf,dur=p.dur/p._gf;const fac=p.unit?np/p.unit:1;const mes=`${np} mes.`,det=fac>1&&Number.isInteger(fac)?`(${p.unit} ×${fac})`:'';
+    R.push({t:stFmtDur(T),nm:nameOf(p),mes,det,ly:p.lyr?'« '+stCut(p.lyr,20)+' »':'',tx:stCut(txtOf(p),24),gk:p._gk,gf:p._gf});T+=dur;
+    const nx=parts[i+1];if(p._gk&&(!nx||nx._gk!==p._gk)){const pass=parts.filter(q=>q._gk===p._gk).reduce((a,q)=>a+q.dur/q._gf,0);T+=pass*(p._gf-1);}});
   const w=k=>Math.max(0,...R.map(r=>r[k].length));const W={t:Math.max(4,w('t')),nm:w('nm'),mes:w('mes'),det:w('det'),ly:w('ly')};
-  R.forEach(r=>{const c=[r.t.padStart(W.t),r.nm.padEnd(W.nm),r.mes.padStart(W.mes)+(W.det?' '+r.det.padEnd(W.det):'')];if(W.ly)c.push(r.ly.padEnd(W.ly));if(r.tx)c.push(r.tx);L.push(c.join('  ').trimEnd());});
+  R.forEach(r=>{const c=[r.t.padStart(W.t),r.nm.padEnd(W.nm),r.mes.padStart(W.mes)+(W.det?' '+r.det.padEnd(W.det):'')];if(W.ly)c.push(r.ly.padEnd(W.ly));if(r.tx)c.push(r.tx);r.line=c.join('  ').trimEnd();});
+  const gw=Math.max(0,...R.filter(r=>r.gk).map(r=>r.line.length));
+  for(let i=0;i<R.length;){const k=R[i].gk;if(!k){i++;continue;}let j=i;while(j+1<R.length&&R[j+1].gk===k)j++;const mid=Math.floor((j-i)/2);
+    for(let q=i;q<=j;q++){const sym=q===i?'┐':q===j?'┘':'│';R[q].line=R[q].line.padEnd(gw)+'   '+sym+(q-i===mid?' ×'+R[i].gf:'');}i=j+1;}
+  R.forEach(r=>L.push(r.line));
   L.push(`${stFmtDur(T).padStart(W.t)}  Fin`);return L;}
 const stFence=t=>'```\n'+t+'\n```';
 function structText(){return stLines().join('\n');}
@@ -4004,10 +4016,10 @@ function gsAgo(t){const d=Math.round((Date.now()-t)/60000);return d<1?'à l’in
 function gsUI(){if(!GSYNC_OK)return;const st=$('#gs-st'),bd=$('#gs-badge');let t,c='';
   if(GS.busy){t='Synchronisation…';c='busy';}else if(!GS.on){t='Non connectée';}else if(GS.auth||!GS.tok){t='Reconnexion nécessaire : touchez « Synchroniser maintenant » ou ☁';c='err';}
   else if(GS.err){t='Erreur : '+GS.err;c='err';}else if(!navigator.onLine){t='Hors ligne (dernière synchronisation '+gsAgo(GS.last)+')';c='err';}else{t='Synchronisé '+(GS.last?gsAgo(GS.last):'');c='ok';}
-  st.textContent=t;bd.className='ibtn '+c;$('#gs-gear').classList.toggle('warn',c==='err');bd.title='Google Drive : '+t;bd.hidden=!GS.on;$('#gs-conn').hidden=GS.on;$('#gs-now').hidden=!GS.on;$('#gs-off').hidden=!GS.on;}
+  st.textContent=t;bd.className='ibtn '+c;$('#gs-gear').classList.toggle('warn',c==='err');bd.title='Google Drive : '+t;bd.hidden=!GS.on;$('#gs-ph').hidden=GS.on;$('#gs-conn').hidden=GS.on;$('#gs-now').hidden=!GS.on;$('#gs-off').hidden=!GS.on;}
 if(GSYNC_OK){$('#gs-gear').hidden=false;$('#gs-gear').addEventListener('click',()=>{const c=$('#gs-card');c.hidden=!c.hidden;$('#gs-gear').setAttribute('aria-expanded',!c.hidden);});gsLoadState();$('#gs-cid').value=gsCid();
   $('#gs-cid').addEventListener('change',e=>{try{const v=e.target.value.trim();if(v&&v!==GDEF)localStorage.setItem('atelier-gclient',v);else localStorage.removeItem('atelier-gclient');}catch(err){}toast('ID client enregistré');});
-  $('#gs-conn').addEventListener('click',()=>gsSync(true));$('#gs-now').addEventListener('click',()=>gsSync(true));$('#gs-badge').addEventListener('click',()=>gsSync(true));
+  $('#gs-conn').addEventListener('click',()=>gsSync(true));$('#gs-ph').addEventListener('click',()=>gsSync(true));$('#gs-now').addEventListener('click',()=>gsSync(true));$('#gs-badge').addEventListener('click',()=>gsSync(true));
   $('#gs-off').addEventListener('click',()=>{try{if(GS.tok&&window.google&&google.accounts)google.accounts.oauth2.revoke(GS.tok,()=>{});}catch(e){}GS.on=false;GS.tok=null;GS.exp=0;GS.fid=null;gsSave();gsBaseSet({});gsUI();toast('Déconnectée de Google Drive (le Répertoire reste sur cet appareil)');});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')gsSync(false);});window.addEventListener('online',()=>gsSync(false));window.addEventListener('offline',gsUI);
   setInterval(()=>gsSync(false),180000);setInterval(gsUI,60000);gsUI();setTimeout(()=>gsSync(false),800);}
