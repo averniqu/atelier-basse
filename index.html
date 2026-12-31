@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 144 -->
+<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 145 -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atelier basse"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#17202C">
 </head><body>
 <title>Atelier de lignes de basse</title>
@@ -3411,7 +3411,7 @@ function structParts(G){G=G||lastG;if(!G)return[];const B=M.blocs,parts=[];const
     const whole=!isRap&&n&&mos[0].m.bo==='repO'&&mos[n-1].m.bc==='repC'&&!mos.some((mo,k)=>k&&mo.m.bo==='repO')&&!mos.some(mo=>mo.m.vo);if(whole)F=Math.max(F,+mos[n-1].m.bf||2);
     const li=isRap?rapLine.get(bi):(mos[0]?moLine.get(mos[0]):null);const cro=li!=null?croOf(li):null;
     const vo=mos.some(mo=>mo.m.vo)?[...new Set(mos.filter(mo=>mo.m.vo).map(mo=>mo.m.vo))].join(' / '):'';
-    const txt=[];if(isRap)(b.tx||[]).forEach(o=>o.t&&txt.push(o.t));else (b.mesures||[]).forEach(m=>(m.tx||[]).forEach(o=>o.t&&txt.push(o.t)));
+    /* 223 : les textes de la tablature ne sont plus repris dans la structure */const txt=[];
     const rep=isRap||(!!b.label&&B.slice(0,bi).some(x=>x.t==='section'&&x.label===b.label));
     let sec1=played.length?mesSec(played,cur):0;const base=isRap?sec1*(+b.fois||1):sec1*(g?1:(+b.fois||1));
     const name=isRap?(normLabel(b.ref)||'?'):(b.label||'(sans nom)');
