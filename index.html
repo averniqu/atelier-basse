@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 145 -->
+<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 146 -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atelier basse"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#17202C">
 </head><body>
 <title>Atelier de lignes de basse</title>
@@ -3445,12 +3445,11 @@ function stLines(){const parts=structParts(),S=stData();const nameOf=p=>{const o
   let T=0;const R=[];parts.forEach((p,i)=>{const np=p.np/p._gf,dur=p.dur/p._gf;const fac=p.unit?np/p.unit:1;const mes=`${np} mes.`,det=fac>1&&Number.isInteger(fac)?`(${p.unit} ×${fac})`:'';
     R.push({t:stFmtDur(T),nm:nameOf(p),mes,det,ly:p.lyr?'« '+stCut(p.lyr,20)+' »':'',tx:stCut(txtOf(p),24),gk:p._gk,gf:p._gf});T+=dur;
     const nx=parts[i+1];if(p._gk&&(!nx||nx._gk!==p._gk)){const pass=parts.filter(q=>q._gk===p._gk).reduce((a,q)=>a+q.dur/q._gf,0);T+=pass*(p._gf-1);}});
-  const w=k=>Math.max(0,...R.map(r=>r[k].length));const W={t:Math.max(4,w('t')),nm:w('nm'),mes:w('mes'),det:w('det'),ly:w('ly')};
-  R.forEach(r=>{const c=[r.t.padStart(W.t),r.nm.padEnd(W.nm),r.mes.padStart(W.mes)+(W.det?' '+r.det.padEnd(W.det):'')];if(W.ly)c.push(r.ly.padEnd(W.ly));if(r.tx)c.push(r.tx);r.line=c.join('  ').trimEnd();});
-  const gw=Math.max(0,...R.filter(r=>r.gk).map(r=>r.line.length));
-  for(let i=0;i<R.length;){const k=R[i].gk;if(!k){i++;continue;}let j=i;while(j+1<R.length&&R[j+1].gk===k)j++;const mid=Math.floor((j-i)/2);
-    for(let q=i;q<=j;q++){const sym=q===i?'┐':q===j?'┘':'│';R[q].line=R[q].line.padEnd(gw)+'   '+sym+(q-i===mid?' ×'+R[i].gf:'');}i=j+1;}
-  R.forEach(r=>L.push(r.line));
+  /* 224 : colonne de répétition de groupe (┐ │ ┘, ×N au milieu) entre les mesures et les paroles */
+  R.forEach(r=>r.rp='');for(let i=0;i<R.length;){const k=R[i].gk;if(!k){i++;continue;}let j=i;while(j+1<R.length&&R[j+1].gk===k)j++;const mid=Math.floor((j-i)/2);
+    for(let q=i;q<=j;q++)R[q].rp=(q===i?'┐':q===j?'┘':'│')+(q-i===mid?' ×'+R[i].gf:'');i=j+1;}
+  const w=k=>Math.max(0,...R.map(r=>r[k].length));const W={t:Math.max(4,w('t')),nm:w('nm'),mes:w('mes'),det:w('det'),rp:w('rp'),ly:w('ly')};
+  R.forEach(r=>{const c=[r.t.padStart(W.t),r.nm.padEnd(W.nm),r.mes.padStart(W.mes)+(W.det?' '+r.det.padEnd(W.det):'')];if(W.rp)c.push(r.rp.padEnd(W.rp));if(W.ly)c.push(r.ly.padEnd(W.ly));if(r.tx)c.push(r.tx);L.push(c.join('  ').trimEnd());});
   L.push(`${stFmtDur(T).padStart(W.t)}  Fin`);return L;}
 const stFence=t=>'```\n'+t+'\n```';
 function structText(){return stLines().join('\n');}
