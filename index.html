@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 151 -->
+<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 152 -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atelier basse"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#17202C">
 </head><body>
 <title>Atelier de lignes de basse</title>
@@ -3565,7 +3565,11 @@ function parSplit(raw,occs){const txt=String(raw||'').replace(/\r\n?/g,'\n').tri
   const parasAfter=j=>Ls.filter((x,i)=>i>j&&x.ps).length;
   const starts=[];let prev=-1;const types=sung.map(o=>parType(o.name));
   sung.forEach((o,k)=>{const A=o.lyr?nzw(o.lyr).slice(0,8):[];let s=-1;
-    if(A.length){for(let j=prev+1;j<Ls.length;j++)if(match(A,j)){s=j;break;}
+    if(A.length){const cand=[];for(let j=prev+1;j<Ls.length;j++)if(match(A,j))cand.push(j);if(cand.length)s=cand[0];
+      /* 231 : premiers mots trouvés sur plusieurs lignes : coupure à la longueur attendue du passage précédent (même partie déjà placée) */
+      if(cand.length>1&&prev>=0){const pk=starts.lastIndexOf(prev);const pn=pk>=0?parFold(stNoNum(sung[pk].name)):null;let L0=null;
+        for(let q=pk-1;q>=0&&L0==null;q--){if(starts[q]==null||parFold(stNoNum(sung[q].name))!==pn)continue;let nx=null;for(let r=q+1;r<starts.length;r++)if(starts[r]!=null&&starts[r]>starts[q]){nx=starts[r];break;}if(nx!=null)L0=nx-starts[q];}
+        if(L0!=null){const E=prev+L0;s=cand.reduce((b,j)=>{const d=Math.abs(j-E)-(Ls[j].ps?0.5:0),db=Math.abs(b-E)-(Ls[b].ps?0.5:0);return d<db?j:b;},cand[0]);}}
       /* premiers mots introuvables : refrain ou partie déjà placée → reprise ; sinon paragraphe suivant */
       if(s<0&&!(types[k]==='cho'||sung.slice(0,k).some((p,i)=>starts[i]!=null&&(p.id===o.id||parFold(stNoNum(p.name))===parFold(stNoNum(o.name))))))s=prev<0?(Ls.length?0:-1):nextPara(prev);}
     else{const restSung=sung.length-k;const earlierCho=types[k]==='cho'&&starts.some((v,i)=>v!=null&&types[i]==='cho');
