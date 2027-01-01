@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 148 -->
+<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 149 -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atelier basse"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#17202C">
 </head><body>
 <title>Atelier de lignes de basse</title>
@@ -3526,16 +3526,18 @@ const PAR_INSTR=/\b(intro|solo|interlude|outro|baseline|boucle|instru\w*|break|o
 function parType(n){const f=parFold(n).replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
   if(/pre ?chorus|pre ?refrain|prechorus|prerefrain/.test(f))return'pre';if(/post ?chorus|post ?refrain/.test(f))return'post';
   if(/chorus|refrain|hook/.test(f))return'cho';if(/verse|couplet/.test(f))return'ver';if(/bridge|pont/.test(f))return'bri';return f.split(' ')[0]||'?';}
-function parData(){if(!M.paroles||typeof M.paroles!=='object')M.paroles={raw:'',asg:{},instr:{}};const P=M.paroles;P.asg=P.asg||{};P.instr=P.instr||{};return P;}
+function parData(){if(!M.paroles||typeof M.paroles!=='object')M.paroles={raw:'',asg:{},instr:{}};const P=M.paroles;P.asg=P.asg||{};P.instr=P.instr||{};P.tour=P.tour||{};return P;}
 /* parties dans l'ordre joué (reprises de groupe, ×N, crochets dépliés) ; une entrée par passage */
 function parOccs(){const G=lastG;if(!G)return[];const B=M.blocs,out=[];const moL=new Map(),rapL=new Map();G.lines.forEach((l,li)=>{l.mes.forEach(mo=>moL.set(mo,li));l.rappels.forEach(r=>rapL.set(r.bi,li));});
   const GR=G.grp||new Map();const P=M.paroles||{instr:{}};
   const emit=(b,bi)=>{const sec=b.t==='section'?G.secs.find(s=>s.bi===bi):G.secs.find(s=>s.b.label&&s.b.label===normLabel(b.ref));if(!sec)return;
     const mos=sec.mes.filter(mo=>!mo.tz),n=mos.length;if(!n)return;let F=b.t==='section'&&GR.has(bi)?1:(+b.fois||1);let pass=expandRep(mos).length;
     if(b.t==='section'&&mos[0].m.bo==='repO'&&mos[n-1].m.bc==='repC'&&!mos.some((mo,k)=>k&&mo.m.bo==='repO')&&!mos.some(mo=>mo.m.vo)){const f=Math.max(2,+mos[n-1].m.bf||2);F*=f;pass=n;}
+    /* 227 : la partie qui se répète d'elle-même (reprise interne, ×N) = un seul passage, sauf « un texte par tour » */
+    const tour=!!(P.tour&&P.tour[b.id]),rep=F;if(!tour){pass*=F;F=1;}
     const name=b.t==='section'?(b.label||''):(normLabel(b.ref)||'');const li=b.t==='section'?moL.get(mos[0]):rapL.get(bi);
     const di=!name||PAR_INSTR.test(parFold(name));const ins=P.instr&&P.instr[b.id]!=null?!!P.instr[b.id]:di;
-    for(let r=0;r<F;r++)out.push({bi,id:b.id,name,nm:pass,li,rap:b.t==='rappel',instr:ins,lyr:(b.lyr||'').trim()});};
+    for(let r=0;r<F;r++)out.push({bi,id:b.id,name,nm:pass,li,rap:b.t==='rappel',instr:ins,lyr:(b.lyr||'').trim(),rep,tour});};
   for(let bi=0;bi<B.length;bi++){const g=GR.get(bi);if(g){for(let r=0;r<g.fois;r++)for(let k=bi;k<=g.end;k++)emit(B[k],k);bi=g.end;continue;}emit(B[bi],bi);}
   [...(G.cros||[])].reverse().forEach(c=>{if(!(c.fois>1))return;let a=-1,z=-1;out.forEach((o,k)=>{if(o.li>=c.a&&o.li<=c.b){if(a<0)a=k;z=k;}});if(a<0)return;const seg=out.slice(a,z+1),add=[];for(let r=1;r<c.fois;r++)add.push(...seg.map(o=>({...o})));out.splice(z+1,0,...add);});
   const cnt={};out.forEach(o=>{cnt[o.id]=(cnt[o.id]||0)+1;o.key=o.id+'#'+cnt[o.id];});return out;}
@@ -3547,11 +3549,22 @@ function parSplit(raw,occs){const txt=String(raw||'').replace(/\r\n?/g,'\n').tri
     hs.forEach(h=>h.text=h.text.join('\n').replace(/^\s*\n|\n\s*$/g,'').trim());const used=new Set(),last={};
     sung.forEach(o=>{const t=parType(o.name);const j=hs.findIndex((h,k)=>!used.has(k)&&h.type===t&&h.text);if(j>=0){used.add(j);asg[o.key]=hs[j].text;last[t]=hs[j].text;}else if(last[t]&&/^(cho|pre|post)$/.test(t))asg[o.key]=last[t];});
     left=hs.filter((h,k)=>h.text&&!used.has(k)).length;return{asg,left,mode:'titres'};}
-  const paras=txt.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);const used=new Set();
-  sung.forEach(o=>{if(!o.lyr)return;const f=parFold(o.lyr).replace(/\W+/g,' ').trim();const j=paras.findIndex((p,k)=>!used.has(k)&&parFold(p).replace(/\W+/g,' ').trim().startsWith(f));if(j>=0&&!Object.values(asg).includes(paras[j])){used.add(j);asg[o.key]=paras[j];}});
-  const rest=sung.filter(o=>asg[o.key]==null);const q=paras.filter((p,k)=>!used.has(k));const reuse=q.length<rest.length;let firstCho=Object.entries(asg).find(([k])=>parType((occs.find(o=>o.key===k)||{}).name)==='cho');firstCho=firstCho?firstCho[1]:null;
-  rest.forEach(o=>{const t=parType(o.name);if(reuse&&t==='cho'&&firstCho){asg[o.key]=firstCho;return;}const p=q.shift();if(p==null)return;asg[o.key]=p;if(t==='cho'&&!firstCho)firstCho=p;});
-  left=q.length;return{asg,left,mode:'paragraphes'};}
+  /* 227 : paragraphes coupés à toute ligne qui commence par les premiers mots d'une partie */
+  const nz=t=>parFold(t).replace(/[^a-z0-9]+/g,' ').trim();const anc=[...new Set(sung.filter(o=>o.lyr).map(o=>nz(o.lyr)).filter(a=>a.length>=4))];
+  const paras=[];txt.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).forEach(p=>{let cur=[];p.split('\n').forEach((l,i)=>{if(i&&cur.length&&anc.some(a=>nz(l).startsWith(a))){paras.push(cur.join('\n').trim());cur=[];}cur.push(l);});if(cur.length)paras.push(cur.join('\n').trim());});
+  const used=new Set();
+  sung.forEach(o=>{if(!o.lyr)return;const f=nz(o.lyr);if(f.length<4)return;const j=paras.findIndex((p,k)=>!used.has(k)&&nz(p).startsWith(f));if(j>=0){used.add(j);asg[o.key]=paras[j];}});
+  /* refrains : paragraphe qui revient (presque) identique, ou identique au texte d'un refrain déjà placé */
+  const sig=p=>nz(p).slice(0,80);const cnt={};paras.forEach(p=>{cnt[sig(p)]=(cnt[sig(p)]||0)+1;});
+  const choTxt=new Set(Object.entries(asg).filter(([k])=>parType((occs.find(o=>o.key===k)||{}).name)==='cho').map(([,t])=>sig(t)));
+  const isCho=p=>cnt[sig(p)]>1||choTxt.has(sig(p));
+  const rest=sung.filter(o=>asg[o.key]==null);const q=paras.filter((p,k)=>!used.has(k));
+  let firstCho=Object.entries(asg).find(([k])=>parType((occs.find(o=>o.key===k)||{}).name)==='cho');firstCho=firstCho?firstCho[1]:null;
+  if(q.some(isCho)||choTxt.size){const qc=q.filter(isCho),qn=q.filter(p=>!isCho(p));
+    rest.forEach(o=>{const t=parType(o.name);if(t==='cho'){const p=qc.shift();if(p!=null){asg[o.key]=p;if(!firstCho)firstCho=p;}else if(firstCho)asg[o.key]=firstCho;}else{const p=qn.shift();if(p!=null)asg[o.key]=p;}});
+    left=qc.length+qn.length;}
+  else{const reuse=q.length<rest.length;rest.forEach(o=>{const t=parType(o.name);if(reuse&&t==='cho'&&firstCho){asg[o.key]=firstCho;return;}const p=q.shift();if(p==null)return;asg[o.key]=p;if(t==='cho'&&!firstCho)firstCho=p;});left=q.length;}
+  return{asg,left,mode:'paragraphes'};}
 /* blocs d'affichage : passages consécutifs identiques regroupés (×n) */
 function parBlocks(){const P=M.paroles||{asg:{}},occs=parOccs(),out=[];occs.forEach(o=>{const tx=o.instr?'':((P.asg||{})[o.key]||'').trim();const ins=!tx;const nm=stNoNum(o.name)||'…';
   const l=out[out.length-1];if(l&&l.name===nm&&l.ins===ins&&l.text===tx){l.x++;l.nm+=o.nm;return;}out.push({name:nm,text:tx,ins,x:1,nm:o.nm});});return out;}
@@ -3595,7 +3608,7 @@ function renderPar(){try{repSync();}catch(e){}const ps=Object.values(REP.parts).
     const lost=Object.entries(P.asg).filter(([k,t])=>t&&t.trim()&&!keys.has(k));
     $('#par-info').textContent=occs.length?`${occs.filter(o=>!o.instr).length} passages chantés sur ${occs.length}`:'Aucune partie dans la structure.';
     $('#par-list').innerHTML=(lost.length?`<div class="st-warn">⚠ ${lost.length} texte${lost.length>1?'s':''} ne correspond${lost.length>1?'ent':''} plus à la structure (modifiée depuis le découpage) : « Découper selon la structure » pour les répartir de nouveau.</div>`:'')+
-      occs.map((o,i)=>{const tx=P.asg[o.key]||'';return`<div class="par-row${o.instr?' ins':''}" data-k="${o.key}"><div class="par-l"><b>${esc(o.name||'(sans nom)')}</b><span>${o.nm} mes.</span><label><input type="checkbox" data-ins="${o.id}"${o.instr?' checked':''}> instrumentale</label></div>
+      occs.map((o,i)=>{const tx=P.asg[o.key]||'';return`<div class="par-row${o.instr?' ins':''}" data-k="${o.key}"><div class="par-l"><b>${esc(o.name||'(sans nom)')}</b><span>${o.nm} mes.${!o.tour&&o.rep>1?` (${o.nm/o.rep} ×${o.rep})`:''}</span><label><input type="checkbox" data-ins="${o.id}"${o.instr?' checked':''}> instrumentale</label>${o.rep>1&&!o.instr?`<label><input type="checkbox" data-tour="${o.id}"${o.tour?' checked':''}> un texte par tour</label>`:''}</div>
         ${o.instr?'<div class="par-i">— instrumentale —</div>':`<div class="par-r"><textarea data-k="${o.key}" rows="${Math.max(2,tx.split('\n').length+1)}" placeholder="(pas de paroles)">${esc(tx)}</textarea><span class="par-mv"><button class="ibtn sm" data-mv="-1" data-k="${o.key}" title="Échanger avec le passage chanté précédent">▲</button><button class="ibtn sm" data-mv="1" data-k="${o.key}" title="Échanger avec le passage chanté suivant">▼</button></span></div>`}</div>`;}).join('');});}
 $('#par-sel').addEventListener('change',e=>{PAR_PID=e.target.value;renderPar();});
 $('#par-set').addEventListener('change',e=>{REP.curSet=e.target.value;repStore();renderPar();});
@@ -3604,7 +3617,8 @@ $('#par-cut').addEventListener('click',()=>{if(!PAR_PID)return;const raw=$('#par
   if(info)toast(info.mode==='vide'?'Aucun texte collé':`Paroles découpées (${info.mode==='titres'?'selon les titres du texte':'par paragraphes'})${info.left?` ; ${info.left} bloc${info.left>1?'s':''} non placé${info.left>1?'s':''}`:''}`);});
 $('#par-list').addEventListener('change',e=>{const t=e.target;if(!PAR_PID)return;
   if(t.matches('textarea[data-k]')){const k=t.dataset.k,v=t.value;parSave(PAR_PID,P=>{if(v.trim())P.asg[k]=v;else delete P.asg[k];});return;}
-  if(t.matches('[data-ins]')){const id=t.dataset.ins,v=t.checked;parSave(PAR_PID,P=>{P.instr[id]=v;});renderPar();}});
+  if(t.matches('[data-ins]')){const id=t.dataset.ins,v=t.checked;parSave(PAR_PID,P=>{P.instr[id]=v;});renderPar();}
+  if(t.matches('[data-tour]')){const id=t.dataset.tour,v=t.checked;parSave(PAR_PID,P=>{const old=parOccs().filter(o=>o.id===id).map(o=>P.asg[o.key]).filter(Boolean);P.tour[id]=v;if(!v)Object.keys(P.asg).forEach(k=>{const m=k.match(/^(.*)#(\d+)$/);if(m&&m[1]===id&&+m[2]>1)delete P.asg[k];});const nw=parOccs().filter(o=>o.id===id);nw.forEach((o,i)=>{const tx=old[Math.min(i,old.length-1)];if(tx&&!P.asg[o.key])P.asg[o.key]=tx;});});renderPar();}});
 $('#par-list').addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b||!PAR_PID)return;const k=b.dataset.k,d=+b.dataset.mv;
   parSave(PAR_PID,P=>{const sung=parOccs().filter(o=>!o.instr).map(o=>o.key);const i=sung.indexOf(k),j=i+d;if(i<0||j<0||j>=sung.length)return;const a=P.asg[k],c=P.asg[sung[j]];if(c!=null)P.asg[k]=c;else delete P.asg[k];if(a!=null)P.asg[sung[j]]=a;else delete P.asg[sung[j]];});renderPar();});
 $('#par-txt').addEventListener('click',()=>{if(!PAR_PID)return;const p=REP.parts[PAR_PID];parTxtDialog(parTextOf(PAR_PID),fileOf(p.M)+' - paroles.txt','Paroles');});
