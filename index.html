@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 146 -->
+<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 148 -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atelier basse"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#17202C">
 </head><body>
 <title>Atelier de lignes de basse</title>
@@ -246,7 +246,7 @@ ol.setl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
 .ph-inter,.ph-bass{display:none}
 html[data-phone] .vtabs [data-v="atelier"]{display:none}html[data-phone] .brand h1{font-size:17px!important}html[data-phone] .brand{gap:6px}html[data-phone] .vtabs{margin-top:0}
 html[data-phone] #inv-imp,html[data-phone] #rep-save,html[data-phone] #rep-load,html[data-phone] #gs-gear,html[data-phone] #gs-card,html[data-phone] #inv-a,html[data-phone] #set-new,html[data-phone] #set-ren,html[data-phone] #set-dup,html[data-phone] #set-del,html[data-phone] #set-sep,html[data-phone] #set-print,html[data-phone] #set-exp,html[data-phone] .it-note,html[data-phone] .st-d,html[data-phone] .st-i{display:none!important}
-html[data-phone] [data-view="rep"]:not([hidden]){display:flex;flex-direction:column}html[data-phone] #set-card{order:-1}#gs-ph{display:none}html[data-phone] #gs-ph:not([hidden]){display:block;order:-2;width:100%;height:46px;font-size:16px;margin:0 0 10px}html[data-phone] .invf{flex-wrap:wrap}html[data-phone] .invf .qwrap{flex:1 1 100%}
+html[data-phone] [data-view="rep"]:not([hidden]){display:flex;flex-direction:column}html[data-phone] #set-card{order:-1}#par-scene{position:fixed;inset:0;z-index:80;background:#fff;color:#111;display:flex;flex-direction:column}#par-scene[hidden]{display:none}#par-scene.night{background:#000;color:#eee}.ps-head{display:flex;gap:6px;align-items:center;padding:max(8px,env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid #8885;font:600 15px var(--body,sans-serif)}#ps-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ps-n{opacity:.7;font-variant-numeric:tabular-nums}#par-scene.night .btn{background:#222;color:#eee;border-color:#555}#ps-body{flex:1;overflow:auto;padding:18px 6vw 45vh;font:var(--psz,30px)/1.45 var(--body,-apple-system,sans-serif);-webkit-user-select:none;user-select:none}.ps-b{margin:0 0 1.1em}.ps-nm{font-size:.45em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin-bottom:.15em}.ps-tx{white-space:pre-wrap}.ps-ins{font-size:.55em;font-style:italic;opacity:.5;margin:0 0 1.2em}.ps-end{font-size:.45em;opacity:.4;margin-top:2em}#ps-listbox{position:absolute;top:52px;left:12px;right:12px;max-height:70vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:10px;background:inherit;border:1px solid #8886;border-radius:10px}#ps-listbox[hidden]{display:none}#ps-listbox .btn{text-align:left;font-size:17px;padding:10px}body.ps-on{overflow:hidden}#par-raw{width:100%;box-sizing:border-box;font:14px/1.45 var(--body,sans-serif);margin:6px 0}.par-row{display:grid;grid-template-columns:13em minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--rule)}.par-l{display:flex;flex-direction:column;gap:2px;font-size:13px}.par-l span{color:var(--muted)}.par-l label{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400;margin:0}.par-l label input{width:auto;margin:0}.par-r{display:flex;gap:6px;align-items:flex-start}.par-r textarea{flex:1;font:14px/1.4 var(--body,sans-serif);resize:vertical}.par-mv{display:flex;flex-direction:column;gap:4px}.par-i{color:var(--muted);font-style:italic;font-size:13px;align-self:center}.par-row.ins{opacity:.7}.par-bar{flex-wrap:wrap}.par-pre{white-space:pre-wrap!important;font:14px/1.5 var(--body,sans-serif)!important}html[data-phone] .par-prep,html[data-phone] .par-exp{display:none!important}html[data-phone] .set-ed{display:none!important}#gs-ph{display:none}html[data-phone] #gs-ph:not([hidden]){display:block;order:-2;width:100%;height:46px;font-size:16px;margin:0 0 10px}html[data-phone] .invf{flex-wrap:wrap}html[data-phone] .invf .qwrap{flex:1 1 100%}
 html[data-phone] .inv thead{display:none}html[data-phone] .inv,html[data-phone] .inv tbody{display:block;width:100%}html[data-phone] .inv tr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;padding:8px 2px;border-bottom:1px solid var(--rule)}html[data-phone] .inv td{border:0;padding:0}
 html[data-phone] .inv td:nth-child(2),html[data-phone] .inv td:nth-child(3),html[data-phone] .inv td:nth-child(4),html[data-phone] .inv .acts [data-act="open"],html[data-phone] .inv .acts [data-act="del"],html[data-phone] .inv .acts .danger{display:none}
 html[data-phone] .inv .lnk{font-weight:700;font-size:16px;text-align:left}html[data-phone] .ph-inter{display:block;font-size:13px;color:var(--muted)}html[data-phone] .ph-bass{display:inline-block;background:#f57c00;color:#111;font:700 12px var(--body);padding:1px 6px;border-radius:4px;margin-top:3px}
@@ -278,7 +278,7 @@ ol.setl li.sel{border-color:var(--accent);background:var(--accent-soft)}ol.setl 
 <div class="wrap">
   <header class="brand">
     <h1>Atelier de lignes de basse</h1>
-    <nav class="vtabs" role="tablist" aria-label="Espaces de travail"><button role="tab" data-v="atelier" aria-selected="true">Atelier</button><button role="tab" data-v="rep" aria-selected="false">Répertoire</button><button role="tab" data-v="concert" aria-selected="false">Concert</button></nav><button class="ibtn" id="gs-badge" hidden title="Google Drive">☁</button><button class="ibtn" id="b-night" aria-pressed="false" title="Mode nuit (⌥N) : fond noir, pour jouer dans la pénombre" aria-label="Mode nuit">☾</button>
+    <nav class="vtabs" role="tablist" aria-label="Espaces de travail"><button role="tab" data-v="atelier" aria-selected="true">Atelier</button><button role="tab" data-v="rep" aria-selected="false">Répertoire</button><button role="tab" data-v="concert" aria-selected="false">Concert</button><button role="tab" data-v="par" aria-selected="false">Paroles</button></nav><button class="ibtn" id="gs-badge" hidden title="Google Drive">☁</button><button class="ibtn" id="b-night" aria-pressed="false" title="Mode nuit (⌥N) : fond noir, pour jouer dans la pénombre" aria-label="Mode nuit">☾</button>
   </header>
 <div data-view="atelier">
 
@@ -339,12 +339,23 @@ ol.setl li.sel{border-color:var(--accent);background:var(--accent-soft)}ol.setl 
     <ol class="setl" id="set-list"></ol>
     <div class="sbar"><button class="btn" id="set-sep">+ Pause</button><span class="legend" id="set-tot"></span><span class="sp"></span><button class="btn" id="set-print">Imprimer la setlist (PDF)</button><button class="btn" id="set-exp">Exporter la setlist</button></div></section>
 </div>
+<div data-view="par" hidden>
+  <section class="card" id="par-card"><h2 class="cap">Paroles</h2>
+    <div class="invf par-bar"><label>Morceau <select id="par-sel"></select></label><button class="btn primary" id="par-show">▶ Afficher</button><span class="par-exp"><button class="btn" id="par-pdf">PDF</button><button class="btn" id="par-txt">Texte WhatsApp</button></span></div>
+    <div class="invf par-bar"><label>Setlist <select id="par-set"></select></label><button class="btn" id="par-setshow">▶ Afficher la setlist</button><span class="par-exp"><button class="btn" id="par-setpdf">PDF de la setlist</button><button class="btn" id="par-settxt">Texte de la setlist</button></span></div>
+    <p class="legend">Affichage plein écran pour le chanteur : Espace, → ou ↓ (ou pédale) : suite ; ← ou ↑ : retour ; toucher à droite / à gauche ; N : jour / nuit ; Échap : quitter.</p></section>
+  <section class="card par-prep" id="par-prep"><h2 class="cap">Préparer les paroles du morceau</h2>
+    <textarea id="par-raw" rows="8" placeholder="Collez ici les paroles complètes du morceau (avec ou sans titres [Verse], [Chorus], Couplet, Refrain…)"></textarea>
+    <div class="invf"><button class="btn primary" id="par-cut">Découper selon la structure</button><span id="par-info" class="legend"></span></div>
+    <div id="par-list"></div></section>
+</div>
 <div data-view="concert" hidden>
   <section class="card"><h2 class="cap">Concert</h2>
     <div class="invf"><label>Setlist <select id="cc-sel"></select></label><span id="cc-opts" class="seg">Affichage : <button class="btn" data-o="seq0">Déroulant</button><button class="btn" data-o="seq1">Page</button></span><span class="seg">Lecture : <button class="btn" data-o="full0">Compact</button><button class="btn" data-o="full1">Complet</button></span><span id="cc-dev" class="seg">Affichage : <button class="btn" data-dev="mac">Mac</button><button class="btn" data-dev="ipad">iPad (vertical)</button></span><button class="btn primary" id="cc-go">▶ Démarrer le concert</button></div>
     <p class="legend">Plein écran, jour ou nuit (N). Espace, → ou ↓ (ou pédale de tourne-page) : page ou morceau suivant ; ← ou ↑ : précédent ; toucher à droite / à gauche de la partition. L ou ☰ : liste des morceaux ; numéro + Entrée : aller au morceau ; Début / Fin : premier / dernier. C : décompte (2 mesures) ; M : métronome visuel. Outils en bas de l’écran ; Échap : quitter.</p></section>
 </div>
 </div>
+<div id="par-scene" hidden><div class="ps-head"><span id="ps-t"></span><span id="ps-n"></span><button class="btn small" id="ps-list" title="Liste des morceaux">☰</button><button class="btn small" id="ps-am" title="Texte plus petit">A−</button><button class="btn small" id="ps-ap" title="Texte plus grand">A+</button><button class="btn small" id="ps-night" title="Jour / nuit (N)">☾</button><button class="btn small" id="ps-x" title="Quitter (Échap)">✕</button></div><div id="ps-body"></div><div id="ps-listbox" hidden></div></div>
 <div id="concert" hidden><div class="cc-bar" id="cc-head"></div>
   <div id="cc-body"></div><div class="cc-foot"><button class="btn small" id="cc-list" title="Liste des morceaux (L)" aria-label="Liste des morceaux"><span class="ic">☰</span> <span class="nm">Liste</span></button><span class="fam syn"><button class="btn small" id="cc-play" title="Écouter le morceau depuis la page affichée (une mesure de décompte)"><span class="ic">▶</span> <span class="nm">Écouter</span></button><button class="btn small" id="cc-clic" title="Décompte : clics au tempo (C) ; de nouveau pour l’arrêter">♩ Clic ×4</button><button class="btn small" id="cc-metro" title="Métronome visuel, muet (M)"><span class="ic ph">⏱</span><span class="nm">Métronome</span></button><button class="btn small" id="cc-tune" title="Accordeur"><span class="ic">🎸</span> <span class="nm">Accorder</span></button></span><span class="fam go"><button class="btn small" id="cc-edit" title="Ouvrir ce morceau dans l’Atelier, à cette page">✎ Atelier</button><button class="btn small" id="cc-exit" title="Quitter le Concert et ouvrir le Répertoire (Échap)">Répertoire</button></span><button class="btn small" id="cc-mic" title="Commandes vocales : dire le nom d’un bouton" hidden>🎤</button><button class="btn small ph" id="cc-dnp" title="Jour / nuit"><span class="ic">☾</span><span class="nm">Nuit</span></button><button class="btn small ph" id="cc-more" title="Autres réglages" aria-haspopup="true"><span class="ic">⋯</span><span class="nm">Plus</span></button><span class="cc-brk"></span><button id="cc-seq" hidden></button><button id="cc-full" hidden></button><button id="cc-dn" hidden></button><span class="fam aff"><span class="seg2" id="cc-seqg" title="Affichage : déroulant ou page par page"><button class="btn small" data-sg="seq" data-v="0">Déroulant</button><button class="btn small" data-sg="seq" data-v="1">Page</button></span><span class="seg2" id="cc-fullg" title="Lecture : compact (rappels) ou complet (rappels développés)"><button class="btn small" data-sg="full" data-v="0">Compact</button><button class="btn small" data-sg="full" data-v="1">Complet</button></span><span class="seg2" id="cc-dng" title="Jour / nuit (N)"><button class="btn small" data-sg="dn" data-v="0">☀ Jour</button><button class="btn small" data-sg="dn" data-v="1">☾ Nuit</button></span></span><span id="cc-next"></span></div></div>
 
@@ -3265,7 +3276,7 @@ const fmtDur=s=>`${Math.floor(s/60)} min ${String(Math.round(s%60)).padStart(2,'
 function openPart(id){const p=REP.parts[id];if(!p)return;hist.push(JSON.stringify(M));fut=[];M=flatten(clone(p.M));sel=null;persist();hideP();renderHeader();renderAll();showView('atelier');toast(`« ${partInfo(p).titre} » ouvert dans l’Atelier`);}
 /* ----- vues ----- */
 function showView(v){if(PHONE&&v==='atelier')v='rep';document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.dataset.view!==v);document.querySelectorAll('.vtabs [data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
-  if(v==='rep')renderRep();if(v==='concert')renderConcertSetup();try{localStorage.setItem('atelier-vue',v);}catch(e){}}
+  if(v==='rep')renderRep();if(v==='concert')renderConcertSetup();if(v==='par')renderPar();try{localStorage.setItem('atelier-vue',v);}catch(e){}}
 document.querySelector('.vtabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)showView(b.dataset.v);});
 /* ----- inventaire ----- */
 let invSort={k:'titre',dir:1},confirmDel=null,renaming=null;
@@ -3356,7 +3367,7 @@ function renderSet(){const s=curSet();$('#set-sel').innerHTML=REP.setlists.map(x
   if(!s){$('#set-list').innerHTML='<li class="legend">Créez une setlist, puis ajoutez des morceaux avec « + Setlist ».</li>';$('#set-tot').textContent='';return;}
   let tot=0,num=0;$('#set-list').innerHTML=s.items.map((x,i)=>{if(x.t==='sep')return`<li class="sep${window._setSel&&_setSel()===i?' sel':''}" data-i="${i}"><span class="grip">⠿</span><input class="sep-lab" data-i="${i}" value="${esc(x.label)}"><button class="ibtn sm" data-rm="${i}" title="Retirer">✕</button></li>`;
     const p=REP.parts[x.id];if(!p)return'';num++;const inf=partInfo(p);let d=0;try{d=durOf(p.M);}catch(e){}tot+=d;
-    return`<li class="${window._setSel&&_setSel()===i?'sel':''}" data-i="${i}"><span class="grip">⠿</span><b>${num}.</b> <span class="st-t">${esc(inf.titre)}</span><span class="st-i">${esc(inf.inter)}</span><span class="st-d">${fmtDur(d)}</span><input class="it-note" data-i="${i}" value="${esc(x.note||'')}" placeholder="Note (intro ×4…)"><button class="ibtn sm" data-play="${i}" title="Concert à partir de ce morceau">▶</button><button class="ibtn sm" data-rm="${i}" title="Retirer">✕</button></li>`;}).join('')||'<li class="legend">Setlist vide : ajoutez des morceaux depuis l’inventaire (« + Setlist »).</li>';
+    return`<li class="${window._setSel&&_setSel()===i?'sel':''}" data-i="${i}"><span class="grip">⠿</span><b>${num}.</b> <span class="st-t">${esc(inf.titre)}</span><span class="st-i">${esc(inf.inter)}</span><span class="st-d">${fmtDur(d)}</span><input class="it-note" data-i="${i}" value="${esc(x.note||'')}" placeholder="Note (intro ×4…)"><button class="ibtn sm ico set-ed" data-ed="${x.id}" title="Ouvrir dans l’Atelier" aria-label="Ouvrir dans l’Atelier">${ICO.open}</button><button class="ibtn sm" data-play="${i}" title="Concert à partir de ce morceau">▶</button><button class="ibtn sm" data-rm="${i}" title="Retirer">✕</button></li>`;}).join('')||'<li class="legend">Setlist vide : ajoutez des morceaux depuis l’inventaire (« + Setlist »).</li>';
   $('#set-tot').textContent=`${num} morceau${num>1?'x':''} · durée estimée ${fmtDur(tot)}`;}
 /* section 139 : cadres Inventaire et Setlist repliables (état mémorisé) */
 document.querySelectorAll('.card.fold').forEach(c=>{const k='atelier-fold-'+c.id,t=c.querySelector('.foldt');const set=cl=>{c.classList.toggle('closed',cl);t.setAttribute('aria-expanded',!cl);};
@@ -3371,7 +3382,7 @@ $('#set-name').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()
 $('#set-dup').addEventListener('click',()=>{const s=curSet();if(!s)return;const c={...clone(s),id:uid(),name:s.name+' (copie)'};REP.setlists.push(c);REP.curSet=c.id;repStore();renderSet();});
 let delSet=false;$('#set-del').addEventListener('click',()=>{const s=curSet();if(!s)return;if(!delSet){delSet=true;$('#set-del').textContent='Confirmer ?';return;}delSet=false;$('#set-del').textContent='Supprimer';REP.setlists=REP.setlists.filter(x=>x!==s);REP.curSet=REP.setlists[0]?REP.setlists[0].id:null;repStore();renderSet();});
 $('#set-sep').addEventListener('click',()=>{const s=curSet();if(!s)return;s.items.push({t:'sep',label:'Pause'});repStore();renderSet();});
-$('#set-list').addEventListener('click',e=>{const pl=e.target.closest('[data-play]');if(pl){const s=curSet();if(!s)return;const it=s.items[+pl.dataset.play];const steps=s.items.filter(x=>x.t==='sep'||REP.parts[x.id]);return ccStart(steps,steps.indexOf(it),false);}const r=e.target.closest('[data-rm]');if(!r)return;const s=curSet();s.items.splice(+r.dataset.rm,1);repStore();renderSet();});
+$('#set-list').addEventListener('click',e=>{const ed=e.target.closest('[data-ed]');if(ed&&!PHONE&&REP.parts[ed.dataset.ed])return openPart(ed.dataset.ed);const pl=e.target.closest('[data-play]');if(pl){const s=curSet();if(!s)return;const it=s.items[+pl.dataset.play];const steps=s.items.filter(x=>x.t==='sep'||REP.parts[x.id]);return ccStart(steps,steps.indexOf(it),false);}const r=e.target.closest('[data-rm]');if(!r)return;const s=curSet();s.items.splice(+r.dataset.rm,1);repStore();renderSet();});
 $('#set-list').addEventListener('change',e=>{const s=curSet();const t=e.target;if(t.classList.contains('it-note'))s.items[+t.dataset.i].note=t.value;if(t.classList.contains('sep-lab'))s.items[+t.dataset.i].label=t.value;repStore();});
 /* section 140 : déplacer un morceau par sa poignée (souris ou doigt), repère d'insertion, défilement auto ; ⌥↑ / ⌥↓ */
 {const L=$('#set-list');let D=null,setSel=null;const mark=document.createElement('div');mark.id='setmark';mark.hidden=true;document.body.appendChild(mark);
@@ -3509,6 +3520,128 @@ function structDialog(opt){opt=opt||{};closeLineMenu&&closeLineMenu();const o0=d
   document.addEventListener('keydown',function kd(e){if(!document.body.contains(o))return document.removeEventListener('keydown',kd,true);if(e.key==='Escape'&&!e.target.closest('input')){e.preventDefault();e.stopImmediatePropagation();close();}},true);
   draw();}
 
+/* ===== 226 : onglet Paroles (chanteur) ===== */
+const parFold=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const PAR_INSTR=/\b(intro|solo|interlude|outro|baseline|boucle|instru\w*|break|opening|coda|riff|groove|ending|vamp|theme)\b/;
+function parType(n){const f=parFold(n).replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+  if(/pre ?chorus|pre ?refrain|prechorus|prerefrain/.test(f))return'pre';if(/post ?chorus|post ?refrain/.test(f))return'post';
+  if(/chorus|refrain|hook/.test(f))return'cho';if(/verse|couplet/.test(f))return'ver';if(/bridge|pont/.test(f))return'bri';return f.split(' ')[0]||'?';}
+function parData(){if(!M.paroles||typeof M.paroles!=='object')M.paroles={raw:'',asg:{},instr:{}};const P=M.paroles;P.asg=P.asg||{};P.instr=P.instr||{};return P;}
+/* parties dans l'ordre joué (reprises de groupe, ×N, crochets dépliés) ; une entrée par passage */
+function parOccs(){const G=lastG;if(!G)return[];const B=M.blocs,out=[];const moL=new Map(),rapL=new Map();G.lines.forEach((l,li)=>{l.mes.forEach(mo=>moL.set(mo,li));l.rappels.forEach(r=>rapL.set(r.bi,li));});
+  const GR=G.grp||new Map();const P=M.paroles||{instr:{}};
+  const emit=(b,bi)=>{const sec=b.t==='section'?G.secs.find(s=>s.bi===bi):G.secs.find(s=>s.b.label&&s.b.label===normLabel(b.ref));if(!sec)return;
+    const mos=sec.mes.filter(mo=>!mo.tz),n=mos.length;if(!n)return;let F=b.t==='section'&&GR.has(bi)?1:(+b.fois||1);let pass=expandRep(mos).length;
+    if(b.t==='section'&&mos[0].m.bo==='repO'&&mos[n-1].m.bc==='repC'&&!mos.some((mo,k)=>k&&mo.m.bo==='repO')&&!mos.some(mo=>mo.m.vo)){const f=Math.max(2,+mos[n-1].m.bf||2);F*=f;pass=n;}
+    const name=b.t==='section'?(b.label||''):(normLabel(b.ref)||'');const li=b.t==='section'?moL.get(mos[0]):rapL.get(bi);
+    const di=!name||PAR_INSTR.test(parFold(name));const ins=P.instr&&P.instr[b.id]!=null?!!P.instr[b.id]:di;
+    for(let r=0;r<F;r++)out.push({bi,id:b.id,name,nm:pass,li,rap:b.t==='rappel',instr:ins,lyr:(b.lyr||'').trim()});};
+  for(let bi=0;bi<B.length;bi++){const g=GR.get(bi);if(g){for(let r=0;r<g.fois;r++)for(let k=bi;k<=g.end;k++)emit(B[k],k);bi=g.end;continue;}emit(B[bi],bi);}
+  [...(G.cros||[])].reverse().forEach(c=>{if(!(c.fois>1))return;let a=-1,z=-1;out.forEach((o,k)=>{if(o.li>=c.a&&o.li<=c.b){if(a<0)a=k;z=k;}});if(a<0)return;const seg=out.slice(a,z+1),add=[];for(let r=1;r<c.fois;r++)add.push(...seg.map(o=>({...o})));out.splice(z+1,0,...add);});
+  const cnt={};out.forEach(o=>{cnt[o.id]=(cnt[o.id]||0)+1;o.key=o.id+'#'+cnt[o.id];});return out;}
+/* découpage du texte collé */
+const PAR_H=/^\s*[\[(]?\s*((?:pr[eé][- ]?|post[- ]?)?(?:verse|couplet|chorus|refrain|bridge|pont|hook|intro|outro|interlude|solo|break|coda|instrumental)s?)\s*(\d+)?\s*[\])]?\s*:?\s*$/i;
+function parSplit(raw,occs){const txt=String(raw||'').replace(/\r\n?/g,'\n').trim();const asg={};let left=0;if(!txt)return{asg,left,mode:'vide'};
+  const L=txt.split('\n');const hasH=L.some(l=>PAR_H.test(l)||/^\s*\[[^\]]{1,30}\]\s*$/.test(l));const sung=occs.filter(o=>!o.instr);
+  if(hasH){const hs=[];let cur=null;L.forEach(l=>{const m=l.match(PAR_H)||l.match(/^\s*\[([^\]]{1,30})\]\s*$/);if(m){cur={type:parType(m[1]),text:[]};hs.push(cur);}else if(cur)cur.text.push(l);else{cur={type:'?',text:[l]};hs.push(cur);}});
+    hs.forEach(h=>h.text=h.text.join('\n').replace(/^\s*\n|\n\s*$/g,'').trim());const used=new Set(),last={};
+    sung.forEach(o=>{const t=parType(o.name);const j=hs.findIndex((h,k)=>!used.has(k)&&h.type===t&&h.text);if(j>=0){used.add(j);asg[o.key]=hs[j].text;last[t]=hs[j].text;}else if(last[t]&&/^(cho|pre|post)$/.test(t))asg[o.key]=last[t];});
+    left=hs.filter((h,k)=>h.text&&!used.has(k)).length;return{asg,left,mode:'titres'};}
+  const paras=txt.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);const used=new Set();
+  sung.forEach(o=>{if(!o.lyr)return;const f=parFold(o.lyr).replace(/\W+/g,' ').trim();const j=paras.findIndex((p,k)=>!used.has(k)&&parFold(p).replace(/\W+/g,' ').trim().startsWith(f));if(j>=0&&!Object.values(asg).includes(paras[j])){used.add(j);asg[o.key]=paras[j];}});
+  const rest=sung.filter(o=>asg[o.key]==null);const q=paras.filter((p,k)=>!used.has(k));const reuse=q.length<rest.length;let firstCho=Object.entries(asg).find(([k])=>parType((occs.find(o=>o.key===k)||{}).name)==='cho');firstCho=firstCho?firstCho[1]:null;
+  rest.forEach(o=>{const t=parType(o.name);if(reuse&&t==='cho'&&firstCho){asg[o.key]=firstCho;return;}const p=q.shift();if(p==null)return;asg[o.key]=p;if(t==='cho'&&!firstCho)firstCho=p;});
+  left=q.length;return{asg,left,mode:'paragraphes'};}
+/* blocs d'affichage : passages consécutifs identiques regroupés (×n) */
+function parBlocks(){const P=M.paroles||{asg:{}},occs=parOccs(),out=[];occs.forEach(o=>{const tx=o.instr?'':((P.asg||{})[o.key]||'').trim();const ins=!tx;const nm=stNoNum(o.name)||'…';
+  const l=out[out.length-1];if(l&&l.name===nm&&l.ins===ins&&l.text===tx){l.x++;l.nm+=o.nm;return;}out.push({name:nm,text:tx,ins,x:1,nm:o.nm});});return out;}
+const parHas=()=>{const P=M.paroles;return!!(P&&P.asg&&Object.values(P.asg).some(t=>t&&t.trim()));};
+function parWith(pid,fn){return pid===M.id?fn():stWith(pid,fn);}
+function parSave(pid,fn){if(pid===M.id){mutate(()=>fn(parData()),null);return;}let st=null;stWith(pid,p=>{fn(parData());p.M.paroles=clone(M.paroles);p.upd=Date.now();st=p.M.paroles;});repStore();}
+/* texte WhatsApp */
+function parTextOf(pid){return parWith(pid,()=>{const L=[`*${(M.titre||'Sans titre').trim()}*${M.sous_titre&&M.sous_titre.trim()?' – '+M.sous_titre.trim():''}`,''];
+  if(!parHas()){L.push('_(pas de paroles)_');return L.join('\n');}
+  parBlocks().forEach(b=>{if(b.ins)L.push(`_— ${b.name}${b.x>1?' ×'+b.x:''} · ${b.nm} mes. —_`,'');else L.push(`*${b.name}${b.x>1?' ×'+b.x:''}*`,b.text,'');});while(L.length&&L[L.length-1]==='')L.pop();return L.join('\n');});}
+function parSetPids(s){return(s&&s.items||[]).filter(x=>x.t!=='sep'&&REP.parts[x.id]).map(x=>x.id);}
+function parTxtDialog(text,fname,title){const o0=document.getElementById('st-dlg');if(o0)o0.remove();const o=document.createElement('div');o.id='st-dlg';document.body.appendChild(o);
+  o.innerHTML=`<div class="st-box" role="dialog" aria-label="${esc(title)}"><div class="tp-h"><b>${esc(title)}</b><button class="btn small" data-x="close" aria-label="Fermer">✕</button></div><pre class="st-pre par-pre"></pre>
+    <div class="tp-act st-act"><button class="btn primary" data-x="copy">Copier</button>${navigator.share?'<button class="btn" data-x="share">Partager</button>':''}<button class="btn" data-x="save">Enregistrer (.txt)</button><button class="btn" data-x="close">Fermer</button></div></div>`;
+  o.querySelector('.st-pre').textContent=text;
+  o.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x){if(e.target===o)o.remove();return;}const a=x.dataset.x;if(a==='close')return o.remove();
+    if(a==='copy')(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>toast('Copié : collez dans WhatsApp'),()=>{const r=document.createRange();r.selectNodeContents(o.querySelector('.st-pre'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);toast('Texte sélectionné : copiez-le');});
+    if(a==='share')navigator.share({title,text}).catch(()=>{});if(a==='save')saveFile(fname,text);});}
+/* PDF (texte, A4) */
+const parPdfTxt=t=>String(t).replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/[♩♪]/g,'').replace(/[^\x00-\xff]/g,'');
+async function parPDF(pids,fname,title){toast('Préparation du PDF…');try{if(!window.jspdf)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  const pdf=new window.jspdf.jsPDF({unit:'pt',format:'a4',compress:true});const W=595.28,H=841.89,MX=56,TOP=60,BOT=H-50;let y=TOP,first=true;
+  pids.forEach(pid=>parWith(pid,()=>{if(!first)pdf.addPage();first=false;y=TOP;pdf.setFont('helvetica','bold');pdf.setFontSize(20);pdf.setTextColor(0);
+    pdf.splitTextToSize(parPdfTxt(M.titre||'Sans titre'),W-2*MX).forEach(l=>{pdf.text(l,MX,y);y+=24;});
+    if(M.sous_titre){pdf.setFont('helvetica','normal');pdf.setFontSize(12);pdf.setTextColor(90);pdf.text(parPdfTxt(M.sous_titre),MX,y);y+=16;}y+=14;
+    if(!parHas()){pdf.setFont('helvetica','italic');pdf.setFontSize(12);pdf.setTextColor(120);pdf.text('(pas de paroles)',MX,y);return;}
+    parBlocks().forEach(b=>{if(b.ins){if(y+18>BOT){pdf.addPage();y=TOP;}pdf.setFont('helvetica','italic');pdf.setFontSize(10);pdf.setTextColor(130);pdf.text(parPdfTxt(`- ${b.name}${b.x>1?' x'+b.x:''} · ${b.nm} mes. -`),MX,y);y+=22;return;}
+      pdf.setFont('helvetica','normal');pdf.setFontSize(14);const ls=b.text.split('\n').flatMap(l=>l.trim()?pdf.splitTextToSize(parPdfTxt(l),W-2*MX):['']);const h=14+ls.length*19+12;
+      if(y+Math.min(h,BOT-TOP)>BOT&&y>TOP){pdf.addPage();y=TOP;}pdf.setFont('helvetica','bold');pdf.setFontSize(9);pdf.setTextColor(110);pdf.text(parPdfTxt((b.name+(b.x>1?' x'+b.x:'')).toUpperCase()),MX,y);y+=15;
+      pdf.setFont('helvetica','normal');pdf.setFontSize(14);pdf.setTextColor(0);ls.forEach(l=>{if(y>BOT){pdf.addPage();y=TOP;}pdf.text(l,MX,y);y+=19;});y+=12;});}));
+  pdf.setProperties({title});await saveFile(fname,pdf.output('blob'));}catch(e){toast('Le PDF n’a pas pu être préparé : '+e.message);}}
+/* vue Paroles */
+let PAR_PID=null;
+function renderPar(){try{repSync();}catch(e){}const ps=Object.values(REP.parts).sort((a,b)=>partInfo(a).titre.localeCompare(partInfo(b).titre,'fr'));
+  if(!PAR_PID||!REP.parts[PAR_PID])PAR_PID=REP.parts[M.id]?M.id:(ps[0]&&ps[0].id)||null;
+  $('#par-sel').innerHTML=ps.map(p=>{const i=partInfo(p);return`<option value="${p.id}"${p.id===PAR_PID?' selected':''}>${esc(i.titre)}${i.inter?' – '+esc(i.inter):''}</option>`;}).join('')||'<option value="">— aucune partition —</option>';
+  const s=curSet();$('#par-set').innerHTML=REP.setlists.map(x=>`<option value="${x.id}"${s&&x.id===s.id?' selected':''}>${esc(x.name)}</option>`).join('')||'<option value="">— aucune setlist —</option>';
+  ['#par-setshow','#par-setpdf','#par-settxt'].forEach(q=>$(q).disabled=!s);['#par-show','#par-pdf','#par-txt'].forEach(q=>$(q).disabled=!PAR_PID);
+  if(PHONE||!PAR_PID){$('#par-list').innerHTML='';return;}
+  parWith(PAR_PID,()=>{const P=parData(),occs=parOccs();$('#par-raw').value=P.raw||'';const keys=new Set(occs.map(o=>o.key));
+    const lost=Object.entries(P.asg).filter(([k,t])=>t&&t.trim()&&!keys.has(k));
+    $('#par-info').textContent=occs.length?`${occs.filter(o=>!o.instr).length} passages chantés sur ${occs.length}`:'Aucune partie dans la structure.';
+    $('#par-list').innerHTML=(lost.length?`<div class="st-warn">⚠ ${lost.length} texte${lost.length>1?'s':''} ne correspond${lost.length>1?'ent':''} plus à la structure (modifiée depuis le découpage) : « Découper selon la structure » pour les répartir de nouveau.</div>`:'')+
+      occs.map((o,i)=>{const tx=P.asg[o.key]||'';return`<div class="par-row${o.instr?' ins':''}" data-k="${o.key}"><div class="par-l"><b>${esc(o.name||'(sans nom)')}</b><span>${o.nm} mes.</span><label><input type="checkbox" data-ins="${o.id}"${o.instr?' checked':''}> instrumentale</label></div>
+        ${o.instr?'<div class="par-i">— instrumentale —</div>':`<div class="par-r"><textarea data-k="${o.key}" rows="${Math.max(2,tx.split('\n').length+1)}" placeholder="(pas de paroles)">${esc(tx)}</textarea><span class="par-mv"><button class="ibtn sm" data-mv="-1" data-k="${o.key}" title="Échanger avec le passage chanté précédent">▲</button><button class="ibtn sm" data-mv="1" data-k="${o.key}" title="Échanger avec le passage chanté suivant">▼</button></span></div>`}</div>`;}).join('');});}
+$('#par-sel').addEventListener('change',e=>{PAR_PID=e.target.value;renderPar();});
+$('#par-set').addEventListener('change',e=>{REP.curSet=e.target.value;repStore();renderPar();});
+$('#par-cut').addEventListener('click',()=>{if(!PAR_PID)return;const raw=$('#par-raw').value;let info=null;
+  parSave(PAR_PID,P=>{P.raw=raw;const r=parSplit(raw,parOccs());P.asg=r.asg;info=r;});renderPar();
+  if(info)toast(info.mode==='vide'?'Aucun texte collé':`Paroles découpées (${info.mode==='titres'?'selon les titres du texte':'par paragraphes'})${info.left?` ; ${info.left} bloc${info.left>1?'s':''} non placé${info.left>1?'s':''}`:''}`);});
+$('#par-list').addEventListener('change',e=>{const t=e.target;if(!PAR_PID)return;
+  if(t.matches('textarea[data-k]')){const k=t.dataset.k,v=t.value;parSave(PAR_PID,P=>{if(v.trim())P.asg[k]=v;else delete P.asg[k];});return;}
+  if(t.matches('[data-ins]')){const id=t.dataset.ins,v=t.checked;parSave(PAR_PID,P=>{P.instr[id]=v;});renderPar();}});
+$('#par-list').addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b||!PAR_PID)return;const k=b.dataset.k,d=+b.dataset.mv;
+  parSave(PAR_PID,P=>{const sung=parOccs().filter(o=>!o.instr).map(o=>o.key);const i=sung.indexOf(k),j=i+d;if(i<0||j<0||j>=sung.length)return;const a=P.asg[k],c=P.asg[sung[j]];if(c!=null)P.asg[k]=c;else delete P.asg[k];if(a!=null)P.asg[sung[j]]=a;else delete P.asg[sung[j]];});renderPar();});
+$('#par-txt').addEventListener('click',()=>{if(!PAR_PID)return;const p=REP.parts[PAR_PID];parTxtDialog(parTextOf(PAR_PID),fileOf(p.M)+' - paroles.txt','Paroles');});
+$('#par-pdf').addEventListener('click',()=>{if(!PAR_PID)return;const p=REP.parts[PAR_PID];parPDF([PAR_PID],fileOf(p.M)+' - paroles.pdf',partInfo(p).titre);});
+$('#par-settxt').addEventListener('click',()=>{const s=curSet();if(!s)return;const t=`*SETLIST – ${(s.name||'Setlist').trim()}*\n\n`+parSetPids(s).map(parTextOf).join('\n\n—————\n\n');parTxtDialog(t,'Setlist - '+(s.name||'Setlist').replace(/[\/\\:*?"<>|]/g,'-')+' - paroles.txt','Paroles de la setlist');});
+$('#par-setpdf').addEventListener('click',()=>{const s=curSet();if(!s)return;parPDF(parSetPids(s),'Setlist - '+(s.name||'Setlist').replace(/[\/\\:*?"<>|]/g,'-')+' - paroles.pdf',s.name);});
+/* affichage scène */
+const PS={steps:[],k:0,lock:null};
+function psNight(){let v=true;try{v=localStorage.getItem('atelier-par-nuit')!=='0';}catch(e){}return v;}
+function psZ(){let z=PHONE?22:30;try{z=+localStorage.getItem('atelier-par-z')||z;}catch(e){}return Math.max(14,Math.min(72,z));}
+function psRender(keepEnd){const sc=$('#par-scene'),pid=PS.steps[PS.k];sc.classList.toggle('night',psNight());$('#ps-body').style.setProperty('--psz',psZ()+'px');
+  const html=parWith(pid,()=>{$('#ps-t').textContent=(M.titre||'Sans titre')+(M.sous_titre?' – '+M.sous_titre:'');
+    if(!parHas())return'<div class="ps-ins">Pas de paroles pour ce morceau.</div>';
+    return parBlocks().map(b=>b.ins?`<div class="ps-ins">— ${esc(b.name)}${b.x>1?' ×'+b.x:''} · ${b.nm} mes. —</div>`:`<div class="ps-b"><div class="ps-nm">${esc(b.name)}${b.x>1?' ×'+b.x:''}</div><div class="ps-tx">${esc(b.text)}</div></div>`).join('');});
+  $('#ps-n').textContent=PS.steps.length>1?`${PS.k+1}/${PS.steps.length}`:'';$('#ps-list').hidden=PS.steps.length<2;
+  const bd=$('#ps-body');bd.innerHTML=html+'<div class="ps-end">'+(PS.k<PS.steps.length-1?'▸ morceau suivant':'■ fin')+'</div>';bd.scrollTop=keepEnd?bd.scrollHeight:0;}
+function psOpen(steps,k){if(!steps.length)return toast('Aucun morceau à afficher');PS.steps=steps;PS.k=k||0;$('#par-scene').hidden=false;document.body.classList.add('ps-on');
+  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>PS.lock=l).catch(()=>{});}catch(e){}try{document.documentElement.requestFullscreen&&!PHONE&&document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}psRender();}
+function psClose(){$('#par-scene').hidden=true;$('#ps-listbox').hidden=true;document.body.classList.remove('ps-on');try{PS.lock&&PS.lock.release();}catch(e){}PS.lock=null;try{document.fullscreenElement&&document.exitFullscreen();}catch(e){}}
+function psMove(d){const bd=$('#ps-body'),step=bd.clientHeight*0.85;
+  if(d>0){if(bd.scrollTop+bd.clientHeight<bd.scrollHeight-4)bd.scrollBy({top:step,behavior:'smooth'});else if(PS.k<PS.steps.length-1){PS.k++;psRender();}}
+  else{if(bd.scrollTop>4)bd.scrollBy({top:-step,behavior:'smooth'});else if(PS.k>0){PS.k--;psRender(true);}}}
+$('#par-show').addEventListener('click',()=>{if(PAR_PID)psOpen([PAR_PID],0);});
+$('#par-setshow').addEventListener('click',()=>{const s=curSet();if(s)psOpen(parSetPids(s),0);});
+$('#ps-x').addEventListener('click',psClose);
+$('#ps-night').addEventListener('click',()=>{try{localStorage.setItem('atelier-par-nuit',psNight()?'0':'1');}catch(e){}$('#par-scene').classList.toggle('night',psNight());});
+$('#ps-am').addEventListener('click',()=>{try{localStorage.setItem('atelier-par-z',psZ()-2);}catch(e){}$('#ps-body').style.setProperty('--psz',psZ()+'px');});
+$('#ps-ap').addEventListener('click',()=>{try{localStorage.setItem('atelier-par-z',psZ()+2);}catch(e){}$('#ps-body').style.setProperty('--psz',psZ()+'px');});
+$('#ps-list').addEventListener('click',()=>{const lb=$('#ps-listbox');if(!lb.hidden){lb.hidden=true;return;}
+  lb.innerHTML=PS.steps.map((pid,i)=>{const p=REP.parts[pid];return`<button class="btn${i===PS.k?' primary':''}" data-go="${i}">${i+1}. ${esc(p?partInfo(p).titre:'?')}</button>`;}).join('');lb.hidden=false;});
+$('#ps-listbox').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;PS.k=+b.dataset.go;$('#ps-listbox').hidden=true;psRender();});
+$('#ps-body').addEventListener('click',e=>{if(getSelection&&String(getSelection()).length)return;const r=$('#ps-body').getBoundingClientRect();psMove(e.clientX>r.left+r.width/2?1:-1);});
+document.addEventListener('keydown',e=>{if($('#par-scene').hidden)return;const k=e.key;let d=0;
+  if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter')d=1;else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp')d=-1;
+  else if(k==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(!$('#ps-listbox').hidden)$('#ps-listbox').hidden=true;else psClose();return;}
+  else if(k==='Home'){PS.k=0;psRender();}else if(k==='End'){PS.k=PS.steps.length-1;psRender();}else if(k==='n'||k==='N'){$('#ps-night').click();}else return;
+  e.preventDefault();e.stopImmediatePropagation();if(d)psMove(d);},true);
 /* 195 : transposition (± 2 tons ½), choix de la basse */
 const TP_OFF={standard:0,demi:-1,ton:-2};
 const TP_NN=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
