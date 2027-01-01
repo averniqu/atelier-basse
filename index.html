@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 152 -->
+<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 153 -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atelier basse"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#17202C">
 </head><body>
 <title>Atelier de lignes de basse</title>
@@ -346,7 +346,7 @@ ol.setl li.sel{border-color:var(--accent);background:var(--accent-soft)}ol.setl 
     <p class="legend">Affichage plein écran pour le chanteur : Espace, → ou ↓ (ou pédale) : suite ; ← ou ↑ : retour ; toucher à droite / à gauche ; N : jour / nuit ; Échap : quitter.</p></section>
   <section class="card par-prep" id="par-prep"><h2 class="cap">Préparer les paroles du morceau</h2>
     <textarea id="par-raw" rows="8" placeholder="Collez ici les paroles complètes du morceau (avec ou sans titres [Verse], [Chorus], Couplet, Refrain…)"></textarea>
-    <div class="invf"><button class="btn primary" id="par-cut">Découper selon la structure</button><span id="par-info" class="legend"></span></div>
+    <div class="invf"><button class="btn primary" id="par-cut">Découper selon la structure</button><button class="btn" id="par-fill" title="Pour chaque partie chantée sans premiers mots dans l’Atelier : première ligne de son texte">Remplir les premiers mots manquants dans l’Atelier</button><span id="par-info" class="legend"></span></div>
     <div id="par-list"></div></section>
 </div>
 <div data-view="concert" hidden>
@@ -3633,6 +3633,13 @@ $('#par-set').addEventListener('change',e=>{REP.curSet=e.target.value;repStore()
 $('#par-cut').addEventListener('click',()=>{if(!PAR_PID)return;const raw=$('#par-raw').value;let info=null;
   parSave(PAR_PID,P=>{P.raw=raw;const r=parSplit(raw,parOccs());P.asg=r.asg;info=r;});renderPar();
   if(info)toast(info.mode==='vide'?'Aucun texte collé':`Paroles découpées (${info.mode==='titres'?'selon les titres du texte':'par paragraphes'})${info.left?` ; ${info.left} bloc${info.left>1?'s':''} non placé${info.left>1?'s':''}`:''}`);});
+/* 232 : premiers mots de l'Atelier remplis depuis les paroles découpées (champs vides seulement) */
+$('#par-fill').addEventListener('click',()=>{if(!PAR_PID)return;const fills=parWith(PAR_PID,()=>{const P=parData(),out={};parOccs().forEach(o=>{if(o.instr||out[o.id])return;const b=M.blocs.find(x=>x.id===o.id);if(!b||(b.lyr||'').trim())return;
+    const t=((P.asg||{})[o.key]||'').split('\n').map(l=>l.trim()).find(Boolean);if(!t)return;const w=t.split(/\s+/);out[o.id]=w.slice(0,8).join(' ')+(w.length>8?'…':'');});return out;})||{};
+  const n=Object.keys(fills).length;if(!n)return toast('Aucun premier mot à ajouter');
+  if(PAR_PID===M.id)mutate(()=>{M.blocs.forEach(b=>{if(fills[b.id]&&!(b.lyr||'').trim())b.lyr=fills[b.id];});},`${n} premier${n>1?'s':''} mot${n>1?'s':''} ajouté${n>1?'s':''} dans l’Atelier`);
+  else{const p=REP.parts[PAR_PID];p.M.blocs.forEach(b=>{if(fills[b.id]&&!(b.lyr||'').trim())b.lyr=fills[b.id];});p.upd=Date.now();repStore();toast(`${n} premier${n>1?'s':''} mot${n>1?'s':''} ajouté${n>1?'s':''} dans l’Atelier`);}
+  renderPar();});
 $('#par-list').addEventListener('change',e=>{const t=e.target;if(!PAR_PID)return;
   if(t.matches('textarea[data-k]')){const k=t.dataset.k,v=t.value;parSave(PAR_PID,P=>{if(v.trim())P.asg[k]=v;else delete P.asg[k];});return;}
   if(t.matches('[data-ins]')){const id=t.dataset.ins,v=t.checked;parSave(PAR_PID,P=>{P.instr[id]=v;});renderPar();}
