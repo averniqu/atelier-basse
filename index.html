@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 150 -->
+<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 151 -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atelier basse"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#17202C">
 </head><body>
 <title>Atelier de lignes de basse</title>
@@ -3535,14 +3535,16 @@ function parData(){if(!M.paroles||typeof M.paroles!=='object')M.paroles={raw:'',
 /* parties dans l'ordre joué (reprises de groupe, ×N, crochets dépliés) ; une entrée par passage */
 function parOccs(){const G=lastG;if(!G)return[];const B=M.blocs,out=[];const moL=new Map(),rapL=new Map();G.lines.forEach((l,li)=>{l.mes.forEach(mo=>moL.set(mo,li));l.rappels.forEach(r=>rapL.set(r.bi,li));});
   const GR=G.grp||new Map();const P=M.paroles||{instr:{}};
+  /* 230 : dès qu'une partie a des premiers mots, les parties sans premiers mots sont instrumentales par défaut (rappel : ceux de la section rappelée) */
+  const anyLyr=B.some(b=>(b.lyr||'').trim());
   const emit=(b,bi)=>{const sec=b.t==='section'?G.secs.find(s=>s.bi===bi):G.secs.find(s=>s.b.label&&s.b.label===normLabel(b.ref));if(!sec)return;
     const mos=sec.mes.filter(mo=>!mo.tz),n=mos.length;if(!n)return;let F=b.t==='section'&&GR.has(bi)?1:(+b.fois||1);let pass=expandRep(mos).length;
     if(b.t==='section'&&mos[0].m.bo==='repO'&&mos[n-1].m.bc==='repC'&&!mos.some((mo,k)=>k&&mo.m.bo==='repO')&&!mos.some(mo=>mo.m.vo)){const f=Math.max(2,+mos[n-1].m.bf||2);F*=f;pass=n;}
     /* 227 : la partie qui se répète d'elle-même (reprise interne, ×N) = un seul passage, sauf « un texte par tour » */
     const tour=!!(P.tour&&P.tour[b.id]),rep=F;if(!tour){pass*=F;F=1;}
     const name=b.t==='section'?(b.label||''):(normLabel(b.ref)||'');const li=b.t==='section'?moL.get(mos[0]):rapL.get(bi);
-    const di=(!name||PAR_INSTR.test(parFold(name)))&&!(b.lyr||'').trim();const ins=P.instr&&P.instr[b.id]!=null?!!P.instr[b.id]:di;
-    for(let r=0;r<F;r++)out.push({bi,id:b.id,name,nm:pass,li,rap:b.t==='rappel',instr:ins,lyr:(b.lyr||'').trim(),rep,tour});};
+    const eLyr=((b.lyr||'').trim())||(b.t==='rappel'&&sec.b.lyr?String(sec.b.lyr).trim():'');const di=anyLyr?!eLyr:(!name||PAR_INSTR.test(parFold(name)));const ins=P.instr&&P.instr[b.id]!=null?!!P.instr[b.id]:di;
+    for(let r=0;r<F;r++)out.push({bi,id:b.id,name,nm:pass,li,rap:b.t==='rappel',instr:ins,lyr:eLyr,rep,tour});};
   for(let bi=0;bi<B.length;bi++){const g=GR.get(bi);if(g){for(let r=0;r<g.fois;r++)for(let k=bi;k<=g.end;k++)emit(B[k],k);bi=g.end;continue;}emit(B[bi],bi);}
   [...(G.cros||[])].reverse().forEach(c=>{if(!(c.fois>1))return;let a=-1,z=-1;out.forEach((o,k)=>{if(o.li>=c.a&&o.li<=c.b){if(a<0)a=k;z=k;}});if(a<0)return;const seg=out.slice(a,z+1),add=[];for(let r=1;r<c.fois;r++)add.push(...seg.map(o=>({...o})));out.splice(z+1,0,...add);});
   const cnt={};out.forEach(o=>{cnt[o.id]=(cnt[o.id]||0)+1;o.key=o.id+'#'+cnt[o.id];});return out;}
@@ -3557,13 +3559,15 @@ function parSplit(raw,occs){const txt=String(raw||'').replace(/\r\n?/g,'\n').tri
   /* 229 : lecture dans l'ordre des parties chantées ; coupure seulement aux premiers mots de la partie suivante attendue */
   const Ls=[];let ps=true;txt.split('\n').forEach(l=>{if(!l.trim()){ps=true;return;}Ls.push({t:l,ps});ps=false;});
   const W=Ls.map(x=>nzw(x.t));
-  const match=(A,j)=>{if(A.length<=3){const lw=W[j];return lw.length===A.length&&A.every((w,i)=>w===lw[i]);}
+  const match=(A,j)=>{if(A.length<=3){const lw=W[j];const pre=A.every((w,i)=>w===lw[i]);return pre&&(lw.length===A.length||Ls[j].ps);}
     const ws=[];for(let i=j;i<Ls.length&&ws.length<A.length;i++)ws.push(...W[i]);if(ws[0]!==A[0])return false;let eq=0;A.forEach((w,i)=>{if(ws[i]===w)eq++;});return eq/A.length>=0.75;};
   const nextPara=j=>{for(let i=j+1;i<Ls.length;i++)if(Ls[i].ps)return i;return -1;};
   const parasAfter=j=>Ls.filter((x,i)=>i>j&&x.ps).length;
   const starts=[];let prev=-1;const types=sung.map(o=>parType(o.name));
   sung.forEach((o,k)=>{const A=o.lyr?nzw(o.lyr).slice(0,8):[];let s=-1;
-    if(A.length){for(let j=prev+1;j<Ls.length;j++)if(match(A,j)){s=j;break;}}
+    if(A.length){for(let j=prev+1;j<Ls.length;j++)if(match(A,j)){s=j;break;}
+      /* premiers mots introuvables : refrain ou partie déjà placée → reprise ; sinon paragraphe suivant */
+      if(s<0&&!(types[k]==='cho'||sung.slice(0,k).some((p,i)=>starts[i]!=null&&(p.id===o.id||parFold(stNoNum(p.name))===parFold(stNoNum(o.name))))))s=prev<0?(Ls.length?0:-1):nextPara(prev);}
     else{const restSung=sung.length-k;const earlierCho=types[k]==='cho'&&starts.some((v,i)=>v!=null&&types[i]==='cho');
       if(!(earlierCho&&parasAfter(prev)+(prev<0&&Ls.length?1:0)<restSung))s=prev<0?(Ls.length?0:-1):nextPara(prev);}
     starts.push(s<0?null:s);if(s>=0)prev=s;});
