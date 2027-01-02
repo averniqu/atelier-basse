@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 157 -->
+<!-- Atelier de lignes de basse — fonctionne sans Claude et hors ligne (JSZip et jsPDF intégrés) — version 158 -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atelier basse"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#17202C">
 </head><body>
 <title>Atelier de lignes de basse</title>
@@ -2612,12 +2612,19 @@ function expandRep(mes,outer){const out=[];const has=(mo,p)=>!mo.m.vo||p==null||
     for(let p=1;p<=N;p++){for(let k=st;k<f;k++)out.push(mes[k]);for(let k=f;k<=e;k++)if(has(mes[k],p))out.push(mes[k]);}
     i=e+1;}
   return out;}
+/* 237 : section « titre » (étiquette, 0 mesure) : les rappels et sections sans étiquette qui la suivent forment sa musique */
+function titleGroup(bi,B){B=B||M.blocs;const b=B[bi];if(!b||b.t!=='section'||!b.label||(b.mesures&&b.mesures.length))return null;let e=bi;
+  for(let k=bi+1;k<B.length;k++){const x=B[k];if(x.t==='rappel'&&normLabel(x.ref||'')!==b.label&&!titleOfRef(x.ref,B)){e=k;continue;}if(x.t==='section'&&!x.label&&x.mesures&&x.mesures.length){e=k;continue;}break;}return e>bi?{bi,end:e}:null;}
+function titleOfRef(ref,B){B=B||M.blocs;const L=normLabel(ref||'');if(!L)return null;const bi=B.findIndex(x=>x.t==='section'&&x.label===L);if(bi<0||(B[bi].mesures&&B[bi].mesures.length))return null;return titleGroup(bi,B);}
 function seqMeasures(scope,key,G0){const G=G0||lastG,out=[];
   if(scope==='mes'||scope==='loop'){const mo=key&&findMo(key.bi,key.mi);return mo?[{mo,tempo:mo.tempo}]:[];}
   if(scope==='sec'){const sec=G.secs.find(s=>s.bi===key.bi);return sec?expandRep(sec.mes.filter(mo=>!mo.tz)).map(mo=>({mo,tempo:mo.tempo})):[];}
   let cur=+M.tempo||100;const moL=new Map(),rapL=new Map();G.lines.forEach((l,li)=>{l.mes.forEach(mo=>moL.set(mo,li));l.rappels.forEach(r=>rapL.set(r.bi,li));});
-  const GR=G.grp||new Map();const emit=(b,bi,pass)=>{const sec=b.t==='section'?G.secs.find(s=>s.bi===bi):G.secs.find(s=>s.b.label&&s.b.label===normLabel(b.ref));
-    if(!sec)return;if(sec.b.tempo)cur=+sec.b.tempo;const F=b.t==='section'&&GR.has(bi)?1:(+b.fois||1);for(let r=0;r<F;r++)expandRep(sec.mes.filter(mo=>!mo.tz),F>1?r+1:(pass||null)).forEach(mo=>out.push({mo,tempo:cur,li:b.t==='section'?moL.get(mo):rapL.get(bi)}));};
+  const GR=G.grp||new Map();const emit=(b,bi,pass,liO)=>{
+    /* 237 : rappel d'une section titre : tout son groupe est rejoué */
+    if(b.t==='rappel'&&!liO){const tg=titleOfRef(b.ref);if(tg){const F=+b.fois||1;for(let r=0;r<F;r++)for(let k=tg.bi+1;k<=tg.end;k++)emit(M.blocs[k],k,null,rapL.get(bi));return;}}
+    const sec=b.t==='section'?G.secs.find(s=>s.bi===bi):G.secs.find(s=>s.b.label&&s.b.label===normLabel(b.ref));
+    if(!sec)return;if(sec.b.tempo)cur=+sec.b.tempo;const F=b.t==='section'&&GR.has(bi)?1:(+b.fois||1);for(let r=0;r<F;r++)expandRep(sec.mes.filter(mo=>!mo.tz),F>1?r+1:(pass||null)).forEach(mo=>out.push({mo,tempo:cur,li:liO!=null?liO:(b.t==='section'?moL.get(mo):rapL.get(bi))}));};
   for(let bi=0;bi<M.blocs.length;bi++){const g=GR.get(bi);if(g){for(let r=0;r<g.fois;r++)for(let k=bi;k<=g.end;k++)emit(M.blocs[k],k,k===bi?r+1:null);bi=g.end;continue;}emit(M.blocs[bi],bi,null);}
   [...(G.cros||[])].reverse().forEach(c=>{const ins=k=>out[k].li>=c.a&&out[k].li<=c.b;let a=-1,z=-1;out.forEach((it,k)=>{if(ins(k)){if(a<0)a=k;z=k;}});
     if(a<0)return;const seg=out.slice(a,z+1);const add=[];for(let r=1;r<c.fois;r++)add.push(...seg);out.splice(z+1,0,...add);});
@@ -3425,8 +3432,13 @@ function structParts(G){G=G||lastG;if(!G)return[];const B=M.blocs,parts=[];const
   const moLine=new Map(),rapLine=new Map();G.lines.forEach((l,li)=>{l.mes.forEach(mo=>moLine.set(mo,li));l.rappels.forEach(r=>rapLine.set(r.bi,li));});
   const croOf=li=>(G.cros||[]).find(c=>li>=c.a&&li<=c.b);
   const mesSec=(mos,t)=>mos.reduce((a,mo)=>a+(mo.S.cap/mo.S.beat)*60/t,0);
-  let inGrp=null;
-  B.forEach((b,bi)=>{const g=GR.get(bi);if(g)inGrp={from:bi,end:g.end,fois:g.fois,names:[]};
+  let inGrp=null;let skip=-1;
+  /* 237 : section titre (et ses rappels) = une seule partie, mesures et durée de tout son groupe */
+  const tgStats=tg=>{let n=0,d=0;for(let k=tg.bi+1;k<=tg.end;k++){const x=B[k];const sc=x.t==='rappel'?G.secs.find(q=>q.b.label&&q.b.label===normLabel(x.ref)):G.secs.find(q=>q.bi===k);if(!sc)continue;const pl=expandRep(sc.mes.filter(mo=>!mo.tz));const F=+x.fois||1;n+=pl.length*F;d+=mesSec(pl,sc.b.tempo?+sc.b.tempo:cur)*F;}return{n,d};};
+  B.forEach((b,bi)=>{if(bi<=skip)return;const g=GR.get(bi);if(g)inGrp={from:bi,end:g.end,fois:g.fois,names:[]};
+    {const tg=b.t==='section'?titleGroup(bi):b.t==='rappel'?titleOfRef(b.ref):null;if(tg&&!g){if(b.t==='section')skip=tg.end;const st=tgStats(tg),F=b.t==='rappel'?(+b.fois||1):1;
+      const li=b.t==='rappel'?rapLine.get(bi):null;const cro=li!=null?croOf(li):null;const cF=cro&&cro.fois>1?cro.fois:1;
+      parts.push({id:b.id,bi,name:b.t==='rappel'?normLabel(b.ref):b.label,n:st.n,unit:st.n,lyr:(b.lyr||'').trim(),np:st.n*F*cF,fois:F,vo:'',tempo:null,txt:'',rap:b.t==='rappel',dur:st.d*F*cF,cro:cro&&cro.fois>1?cro:null,grp:inGrp&&bi>inGrp.from&&bi<=inGrp.end?inGrp.from:null,grpHead:null});return;}}
     let sec,isRap=b.t==='rappel';if(isRap)sec=G.secs.find(s=>s.b.label&&s.b.label===normLabel(b.ref));else sec=G.secs.find(s=>s.bi===bi);
     const tempoCh=!isRap&&b.tempo&&+b.tempo!==cur?+b.tempo:null;if(sec&&sec.b.tempo)cur=+sec.b.tempo;
     const mos=sec?sec.mes.filter(mo=>!mo.tz):[];const n=mos.length;const played=sec?expandRep(mos):[];
@@ -3537,6 +3549,8 @@ function structDialog(opt){opt=opt||{};closeLineMenu&&closeLineMenu();const o0=d
 const parFold=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const PAR_INSTR=/\b(intro|solo|interlude|outro|baseline|boucle|instru\w*|break|opening|coda|riff|groove|ending|vamp|theme)\b/;
 const nzw=t=>parFold(t).replace(/['’`]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean).map(w=>w.length>3&&/in$/.test(w)?w+'g':w);
+/* 237 : texte « INSTRUMENTAL », « instru », « solo » écrit au-dessus de la partie dans l'Atelier */
+function parInstrTag(b){const t=[...(b.tx||[]).map(o=>o.t),...((b.mesures||[]).flatMap(m=>(m.tx||[]).map(o=>o.t)))].join(' ');return/\b(instru\w*|solo)\b/.test(parFold(t));}
 function parType(n){const f=parFold(n).replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
   if(/pre ?chorus|pre ?refrain|prechorus|prerefrain/.test(f))return'pre';if(/post ?chorus|post ?refrain/.test(f))return'post';
   if(/chorus|refrain|hook/.test(f))return'cho';if(/verse|couplet/.test(f))return'ver';if(/bridge|pont/.test(f))return'bri';return f.split(' ')[0]||'?';}
@@ -3552,9 +3566,16 @@ function parOccs(){const G=lastG;if(!G)return[];const B=M.blocs,out=[];const moL
     /* 227 : la partie qui se répète d'elle-même (reprise interne, ×N) = un seul passage, sauf « un texte par tour » */
     const tour=!!(P.tour&&P.tour[b.id]),rep=F;if(!tour){pass*=F;F=1;}
     const name=b.t==='section'?(b.label||''):(normLabel(b.ref)||'');const li=b.t==='section'?moL.get(mos[0]):rapL.get(bi);
-    const eLyr=((b.lyr||'').trim())||(b.t==='rappel'&&sec.b.lyr?String(sec.b.lyr).trim():'');const di=anyLyr?!eLyr:(!name||PAR_INSTR.test(parFold(name)));const ins=P.instr&&P.instr[b.id]!=null?!!P.instr[b.id]:di;
+    const eLyr=((b.lyr||'').trim())||(b.t==='rappel'&&sec.b.lyr?String(sec.b.lyr).trim():'');const di=anyLyr?!eLyr:(!name||PAR_INSTR.test(parFold(name))||parInstrTag(b));const ins=P.instr&&P.instr[b.id]!=null?!!P.instr[b.id]:di;
     for(let r=0;r<F;r++)out.push({bi,id:b.id,name,nm:pass,li,rap:b.t==='rappel',instr:ins,lyr:eLyr,rep,tour});};
-  for(let bi=0;bi<B.length;bi++){const g=GR.get(bi);if(g){for(let r=0;r<g.fois;r++)for(let k=bi;k<=g.end;k++)emit(B[k],k);bi=g.end;continue;}emit(B[bi],bi);}
+  /* 237 : section titre et rappels d'une section titre : un seul passage pour tout le groupe */
+  const tgN=tg=>{let n=0;for(let k=tg.bi+1;k<=tg.end;k++){const x=B[k];const sc=x.t==='rappel'?G.secs.find(q=>q.b.label&&q.b.label===normLabel(x.ref)):G.secs.find(q=>q.bi===k);if(sc)n+=expandRep(sc.mes.filter(mo=>!mo.tz)).length*(+x.fois||1);}return n;};
+  const emitT=(b,bi,tg)=>{const name=b.t==='rappel'?normLabel(b.ref):b.label;const tb=B[tg.bi];const eLyr=((b.lyr||'').trim())||(b.t==='rappel'&&tb.lyr?String(tb.lyr).trim():'');
+    const di=anyLyr?!eLyr:(PAR_INSTR.test(parFold(name))||parInstrTag(b));const ins=P.instr&&P.instr[b.id]!=null?!!P.instr[b.id]:di;const F=b.t==='rappel'?(+b.fois||1):1;
+    const li=b.t==='rappel'?rapL.get(bi):(()=>{const l=G.lines.findIndex(l=>l.labBi===tg.bi||l.bi===tg.bi);return l<0?null:l;})();
+    out.push({bi,id:b.id,name,nm:tgN(tg)*F,li,rap:b.t==='rappel',instr:ins,lyr:eLyr,rep:1,tour:false});};
+  for(let bi=0;bi<B.length;bi++){const g=GR.get(bi);if(g){for(let r=0;r<g.fois;r++)for(let k=bi;k<=g.end;k++)emit(B[k],k);bi=g.end;continue;}
+    const b=B[bi];const tg=b.t==='section'?titleGroup(bi):b.t==='rappel'?titleOfRef(b.ref):null;if(tg){emitT(b,bi,tg);if(b.t==='section')bi=tg.end;continue;}emit(b,bi);}
   [...(G.cros||[])].reverse().forEach(c=>{if(!(c.fois>1))return;let a=-1,z=-1;out.forEach((o,k)=>{if(o.li>=c.a&&o.li<=c.b){if(a<0)a=k;z=k;}});if(a<0)return;const seg=out.slice(a,z+1),add=[];for(let r=1;r<c.fois;r++)add.push(...seg.map(o=>({...o})));out.splice(z+1,0,...add);});
   const cnt={};out.forEach(o=>{cnt[o.id]=(cnt[o.id]||0)+1;o.key=o.id+'#'+cnt[o.id];});return out;}
 /* découpage du texte collé */
@@ -3846,9 +3867,13 @@ function ccPos(){const b=$('#cc-body');return CC&&CC.tgtT&&Date.now()-CC.tgtT<80
 function ccCurPage(pos){const b=$('#cc-body'),ps=ccPages();if(pos==null)pos=b.scrollTop;let k=0;ps.forEach((p,i)=>{if(p.offsetTop-b.offsetTop<=pos+8)k=i;});if(pos+b.clientHeight>=b.scrollHeight-6&&ps.length)k=Math.max(k,ps.length-1);return k;}
 function ccPageUI(){const e=$('#cc-pg');if(!e)return;const ps=ccPages();e.textContent=ps.length?`${PHONE?'':'page '}${(ccSeq()?CC.pg:ccCurPage())+1}/${ps.length}`:'';}
 /* section 137 : mode complet — chaque rappel remplacé par la section rappelée (mise en page comprise), ×N gardé une fois */
-function ccExpand(m0){const m=clone(m0);const out=[];const secs=[];m.blocs.forEach(b=>{if(b.t==='section'){out.push(b);if(b.label)secs.push(b);return;}
-  const ref=normLabel(b.ref);const src=ref&&[...secs].reverse().find(x=>normLabel(x.label)===ref);if(!src||!src.mesures.length){out.push(b);return;}
-  const c=clone(src);c.id=uid();c.apr=false;c.fromRap=true;c.fois=+b.fois>1?+b.fois:1;if(b.tx&&b.tx.length&&c.mesures[0]){const m0=c.mesures[0];m0.tx=(m0.tx||[]).concat(b.tx.map(o=>({t:o.t,c:0})));}out.push(c);});m.blocs=out;return m;}
+function ccExpand(m0){const m=clone(m0);const out=[];const secs=[];
+  const one=b=>{const ref=normLabel(b.ref);const src=ref&&[...secs].reverse().find(x=>normLabel(x.label)===ref);if(!src)return[b];
+    /* 237 : rappel d'une section titre : la section titre puis tout son groupe */
+    if(!src.mesures.length){const tg=titleGroup(m.blocs.indexOf(src),m.blocs);if(!tg)return[b];const res=[];for(let k=tg.bi+1;k<=tg.end;k++){const x=m.blocs[k];if(x.t==='rappel')res.push(...one(x).filter(y=>y.t==='section'));else{const c=clone(x);c.id=uid();c.apr=false;c.fromRap=true;res.push(c);}}
+      if(!res.length)return[b];const h=clone(src);h.id=uid();h.apr=false;h.fromRap=true;h.fois=1;if(b.tx&&b.tx.length&&res[0].mesures[0]){const q=res[0].mesures[0];q.tx=(q.tx||[]).concat(b.tx.map(o=>({t:o.t,c:0})));}return[h,...res];}
+    const c=clone(src);c.id=uid();c.apr=false;c.fromRap=true;c.fois=+b.fois>1?+b.fois:1;if(b.tx&&b.tx.length&&c.mesures[0]){const q=c.mesures[0];q.tx=(q.tx||[]).concat(b.tx.map(o=>({t:o.t,c:0})));}return[c];};
+  m.blocs.forEach(b=>{if(b.t==='section'){out.push(b);if(b.label)secs.push(b);return;}out.push(...one(b));});m.blocs=out;return m;}
 /* section 135 : affichage séquentiel (une page à la fois, portrait seulement) */
 const ccPortrait=()=>innerHeight>innerWidth;
 function ccSeq(){return !!(CC&&CC.seq&&ccPortrait()&&ccPages().length);}
